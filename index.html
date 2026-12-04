@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a2b"><meta name="application-name" content="ZAMMLER RO"><link rel="icon" type="image/png" sizes="64x64" href="./assets/icon-64.png"><link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png"><link rel="manifest" href="./manifest.json"><title>Кабинет руководителя</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172338;--muted:#718096;--line:#e4eaf2;--nav:#101a2b;--nav2:#1b2940;--blue:#2864dc;--blue2:#eaf1ff;--green:#16865b;--red:#c94b50;--amber:#b7791f;--shadow:0 8px 28px #162b4a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}.app{min-height:100vh;display:flex}.sidebar{width:250px;background:var(--nav);color:#dce6f5;padding:22px 15px;display:flex;flex-direction:column;gap:22px;flex-shrink:0}.brand{display:flex;gap:12px;align-items:center;padding:0 9px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#4384ff,#2450b7);display:grid;place-items:center;font-weight:900;color:white}.brand b{font-size:15px;display:block}.brand small{color:#8fa3bf}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aebdd2;text-align:left;padding:12px 13px;border-radius:10px;font:inherit;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:var(--nav2);color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.sidefoot{margin-top:auto;color:#8295af;font-size:12px;padding:8px}.main{flex:1;min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.topbar .crumb{color:var(--muted)}.topbar strong{font-size:14px}.userpill{display:flex;align-items:center;gap:10px;border:0;background:transparent;cursor:pointer;padding:5px 8px;border-radius:12px;color:var(--ink)}.userpill:hover{background:#f3f6fb}.userpill .username{font-weight:700}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar{cursor:pointer;position:relative}.avatar:focus-visible,.profile-avatar:focus-visible{outline:3px solid #d4aa43;outline-offset:3px}
+.avatar-menu{position:fixed;z-index:1200;top:68px;right:18px;width:220px;padding:8px;background:#fff;border:1px solid #e5eaf1;border-radius:14px;box-shadow:0 14px 40px #15223826;display:none}
+.avatar-menu.open{display:grid;gap:5px}.avatar-menu button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;color:#17243a;cursor:pointer}.avatar-menu button:hover{background:#f1f5fa}
+.avatar-viewer{position:fixed;inset:0;z-index:1300;background:#07111de8;display:none;align-items:center;justify-content:center;padding:22px}.avatar-viewer.open{display:flex}.avatar-viewer-card{position:relative;max-width:min(92vw,560px);max-height:88vh;text-align:center}.avatar-viewer-card img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:14px}.avatar-viewer-close{position:absolute;right:-10px;top:-42px;border:0;border-radius:50%;width:36px;height:36px;background:#fff;color:#17243a;font-size:22px;cursor:pointer}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e8efff;color:#2459c5;display:grid;place-items:center;font-weight:800}.content{padding:28px;max-width:1600px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.pagehead h1{font-size:26px;margin:0 0 5px;letter-spacing:-.5px}.sub{color:var(--muted)}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.kpi-label{color:var(--muted);font-size:12px}.kpi-value{font-size:30px;font-weight:750;letter-spacing:-1px;margin:8px 0 2px}.kpi-note{font-size:12px;color:var(--muted)}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.cardhead h2,.card h2{font-size:16px;margin:0}.two{grid-template-columns:1.2fr .8fr}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:15px;text-align:left;cursor:pointer;color:var(--ink)}.quick button:hover{border-color:#9ab6ef;background:#f8faff}.quick b{display:block;margin:8px 0 3px}.quick span{font-size:12px;color:var(--muted)}button,.btn{font:inherit}.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;cursor:pointer;color:var(--ink);font-weight:600}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.soft{background:var(--blue2);border-color:#dce7ff;color:#2457bd}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}input,select,textarea{font:inherit;color:var(--ink);border:1px solid #dce3ed;border-radius:8px;padding:9px 10px;background:#fff;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #bcd0ff;border-color:#7fa4f4}label{display:grid;gap:6px;color:#526178;font-size:12px;font-weight:600}.fieldrow{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.fieldrow label{flex:1;min-width:150px}.muted{color:var(--muted)}.hidden{display:none!important}.section{display:none}.section.active{display:block}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.data{border-collapse:collapse;width:100%;min-width:760px}.data th,.data td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.data th{background:#f7f9fc;color:#63728a;font-size:11px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}.data tr:last-child td{border-bottom:0}.status{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.ok{background:#e5f6ee;color:#13764f}.bad{background:#fff0ef;color:#b53d42}.pending{background:#f1f4f8;color:#69788e}.schedule-toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}.schedule-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}.schedule{border-collapse:collapse;table-layout:fixed;width:100%;min-width:980px}.schedule th,.schedule td{border:1px solid #cbd4e1;text-align:center;padding:0;height:30px;font-size:11px}.schedule th{background:#f1f5fb;font-weight:700}.schedule .namecol{width:170px;text-align:left;padding:4px 6px;position:sticky;left:0;background:#f8faff;z-index:2}.schedule th.namecol{z-index:3}.schedule .nameinput{width:100%;border:0;background:transparent;padding:4px 2px;font-size:11px}.schedule .role{font-size:9px;color:#8390a4;display:block}.daycell{cursor:pointer;font-weight:800}.daycell.work{background:#e4f6ed;color:#13764f}.daycell.off{background:#fff0ef;color:#b53d42}.daycell:hover{outline:2px solid #7da4f6;outline-offset:-2px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.audit-list{display:grid;gap:8px}.audit-item{border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start}.audit-num{width:28px;height:28px;background:#f0f4fa;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#63728a}.audit-text{font-size:13px}.audit-actions{display:flex;gap:5px}.audit-actions button{padding:6px 9px;font-size:11px}.audit-actions .chosen{outline:2px solid #9ab6ef}.audit-actions .audit-done.chosen{background:#dcfce7!important;border-color:#22c55e!important;color:#166534!important;outline:2px solid #86efac}.audit-actions .audit-failed.chosen{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b!important;outline:2px solid #fca5a5}.audit-actions .audit-done:not(.chosen),.audit-actions .audit-failed:not(.chosen){background:#fff;color:#475569}.audit-comment{grid-column:2/4;width:100%;font-size:12px}.reportgrid{grid-template-columns:repeat(3,1fr)}.reportphoto{width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:8px}.filelist{display:grid;gap:8px}
+.doc-folder{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}.doc-folder-icon{width:42px;height:34px;flex:0 0 42px;border-radius:8px 8px 9px 9px;position:relative;background:var(--folder-color);opacity:.95}.doc-folder-icon:before{content:"";position:absolute;top:-5px;left:3px;width:17px;height:8px;border-radius:5px 5px 0 0;background:var(--folder-color)}.doc-folder-main{min-width:0;flex:1}.doc-folder-main b{display:block;overflow-wrap:anywhere}.doc-folder-actions{display:flex;gap:6px;flex-wrap:wrap}.doc-file-name{min-width:0;overflow-wrap:anywhere}
+.fileitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border:1px solid var(--line);border-radius:10px}.chart{height:170px;display:flex;align-items:end;gap:10px;padding:12px 4px 0}.barcol{flex:1;display:grid;gap:6px;justify-items:center;height:100%;align-content:end}.bar{width:min(34px,80%);background:linear-gradient(180deg,#6b9bff,#2864dc);border-radius:6px 6px 2px 2px;min-height:3px}.barlabel{font-size:10px;color:var(--muted)}.empty{padding:26px;text-align:center;color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f3e2b8;color:#7b5a17;border-radius:11px;padding:12px;font-size:12px}.modalback{position:fixed;inset:0;background:#0c172a77;display:none;place-items:center;padding:20px;z-index:20}.modalback.show{display:grid}.modal{background:#fff;border-radius:16px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto}.modal h2{margin:0 0 14px}.mobilemenu{display:none}.footerhint{font-size:11px;color:var(--muted);margin-top:12px}
+.nav-settings{border:0;background:transparent;color:#8295af;text-align:left;padding:8px 9px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px}.nav-settings:hover{color:#fff;background:var(--nav2)}.welcome-stage{min-height:330px;background:linear-gradient(125deg,#fff 0%,#f4f7fc 65%,#e9f0fa 100%);border:1px solid var(--line);border-radius:22px;display:flex;align-items:center;justify-content:center;gap:clamp(22px,6vw,90px);padding:35px;margin-bottom:25px;overflow:hidden;position:relative}.welcome-brand{text-align:left;z-index:1}.welcome-word{font-size:clamp(34px,5vw,64px);font-weight:900;letter-spacing:.1em;color:#172b4d;line-height:1}.welcome-country{font-size:clamp(22px,3vw,38px);font-weight:300;letter-spacing:.16em;color:#3d6da9;margin-top:10px}.welcome-caption{font-size:11px;letter-spacing:.24em;color:#7b8da7;margin-top:20px}.mascot{width:190px;height:235px;position:relative;flex:none}.mascot-face{position:absolute;left:29px;top:0;width:132px;height:160px;border-radius:48% 48% 46% 46%;background:linear-gradient(145deg,#fff,#e8eef7);border:4px solid #263d60;box-shadow:inset -8px -8px 0 #dbe4f0,0 12px 24px #1b34501c}.eye{position:absolute;top:52px;width:12px;height:15px;border-radius:50%;background:#263d60}.eye-left{left:32px}.eye-right{right:32px}.nose{position:absolute;left:56px;top:75px;width:19px;height:30px;border:3px solid #3d6da9;border-radius:50% 50% 55% 55%;transform:rotate(8deg)}.smile{position:absolute;left:48px;top:119px;width:36px;height:15px;border-bottom:3px solid #263d60;border-radius:0 0 50% 50%}.arm{position:absolute;top:111px;width:45px;height:7px;background:#263d60;border-radius:8px}.arm-left{left:-3px;transform:rotate(-35deg)}.arm-right{right:-3px;transform:rotate(35deg)}.leg{position:absolute;top:157px;width:7px;height:65px;background:#263d60;border-radius:8px;transform-origin:top}.leg-left{left:73px;transform:rotate(15deg)}.leg-right{left:112px;transform:rotate(-24deg)}.welcome-note{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#8190a5;font-size:12px}@media(max-width:650px){.welcome-stage{min-height:300px;flex-direction:column;gap:10px;padding:25px 15px 48px}.welcome-brand{text-align:center}.mascot{transform:scale(.78);transform-origin:top center;height:190px}.welcome-note{font-size:10px}.welcome-word{font-size:36px}.welcome-country{font-size:22px}}
+@media(max-width:900px){.sidebar{width:220px}.content{padding:20px}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;left:-260px;top:0;bottom:0;width:250px;z-index:15;transition:left .2s;box-shadow:10px 0 35px #0002}.sidebar.open{left:0}.mobilemenu{display:inline-flex}.topbar{padding:0 15px;height:60px}.content{padding:17px 13px}.pagehead h1{font-size:22px}.kpis{gap:9px}.card{padding:14px}.kpi-value{font-size:25px}.quick{grid-template-columns:1fr}.reportgrid{grid-template-columns:1fr}.audit-item{grid-template-columns:30px 1fr}.audit-actions{grid-column:2}.audit-comment{grid-column:2}.userpill .username{display:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{body{background:white}.sidebar,.topbar,.no-print,.pagehead .sub,.schedule-toolbar,.legend,.footerhint{display:none!important}.app,.main,.content{display:block;margin:0;padding:0;width:100%;max-width:none}.section{display:none!important}#scheduleSection{display:block!important}.pagehead{display:block;margin:0 0 3mm;text-align:center}.pagehead h1{font-size:11pt;margin:0}.print-meta{display:block!important;font-size:18pt;line-height:1.2;font-weight:900;letter-spacing:.04em;margin-top:2mm;margin-bottom:2mm;text-align:center;text-transform:uppercase}.print-meta .print-month{display:block;font-size:21pt;margin-top:2mm}.print-meta .print-month-kz{display:block;font-size:17pt;margin-top:1mm}.schedule-scroll{overflow:visible;border:0}.schedule{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}.schedule th,.schedule td{height:6.4mm;padding:0;border:.25mm solid #333;font-size:5.2pt;line-height:1}.schedule .namecol{width:43mm;position:static;padding:0 1mm;font-size:5.5pt}.schedule .nameinput{font-size:5.5pt;padding:0;height:auto;color:#111}.schedule th{background:#e9edf3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.schedule .role{display:none}.daycell.work{background:#d9f1e4!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.daycell.off{background:#f9dfdf!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.schedule th:first-child{width:43mm}.schedule tr{break-inside:avoid}.print-footer{display:block!important;font-size:6pt;margin-top:2mm}.schedule .daycell{color:#111}}
+.welcome-stage{gap:clamp(18px,4vw,55px)}.welcome-photo{width:min(42%,390px);max-height:280px;object-fit:contain;display:block;filter:drop-shadow(0 12px 18px #16304a18)}.market-card{background:#081321;color:#e8f0fa;border:1px solid #1c2c42;border-radius:16px;padding:18px;overflow:hidden}.market-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.market-value{font-size:30px;font-weight:800;color:#42d6a0;letter-spacing:-1px}.market-change{font-size:12px;color:#8fa2b9}.market-chart{width:100%;height:310px;display:block;overflow:visible}.market-chart text{fill:#8092aa;font-size:10px}.market-grid{stroke:#26364b;stroke-width:1;stroke-dasharray:3 5}.market-line{fill:none;stroke:#42d6a0;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #42d6a055)}.market-area{fill:url(#marketFill)}.market-dot{fill:#42d6a0;stroke:#081321;stroke-width:2;cursor:pointer}.market-dot:focus{stroke:#fff;stroke-width:3}.market-tooltip{background:#102239;border:1px solid #2a405b;border-radius:10px;padding:10px 12px;color:#eaf2fb;font-size:12px;min-height:42px}.market-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}.market-select{background:#102239;color:#eaf2fb;border-color:#344963}.market-empty{height:260px;display:grid;place-items:center;color:#9aabc0;text-align:center}.fileitem{flex-wrap:wrap}.fileitem>div:first-child{min-width:0;overflow-wrap:anywhere}@media(max-width:650px){.welcome-photo{width:min(90%,330px);max-height:220px}.market-chart{height:260px}.market-value{font-size:25px}}
+.salary-row{display:grid;grid-template-columns:1.05fr .9fr .9fr .9fr 1fr 1.2fr;gap:12px;align-items:end}.salary-row label{min-width:0}.salary-result{background:#edf5ff;border:1px solid #d9e7ff;border-radius:10px;padding:10px 13px;display:grid;gap:4px;color:#526178;font-size:12px}.salary-result strong{font-size:24px;color:#1855bd;white-space:nowrap}@media(max-width:1100px){.salary-row{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.salary-row{grid-template-columns:1fr}.salary-result strong{font-size:22px}}
+
+/* ZAMMLER visual refresh: lightweight transitions and responsive photo gallery */
+:root{--teal:#087f8c;--teal-deep:#075765;--orange:#f28a25;--nav:#0c1b2c;--nav2:#12384a;--blue:#087f8c;--blue2:#e4f5f5;--shadow:0 10px 32px rgba(12,35,55,.075)}
+html{scroll-behavior:smooth}body{background:linear-gradient(180deg,#f2f7f8 0%,#f4f6fa 45%,#f6f8fb 100%);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}button,.btn,.card,.nav button,.quick button{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}button:active,.btn:active{transform:translateY(1px)}.card{border-radius:17px}.card:hover{box-shadow:0 13px 34px rgba(12,35,55,.09)}.sidebar{background:linear-gradient(180deg,#0b1b2b 0%,#0c2637 100%);border-right:1px solid #18364a}.brandmark{background:linear-gradient(135deg,#0ca6a8,#08717d);box-shadow:0 5px 16px #00a5a333}.nav button.active{background:linear-gradient(90deg,#0c6470,#164456);box-shadow:inset 3px 0 #f28a25}.topbar{backdrop-filter:saturate(150%) blur(12px);background:rgba(255,255,255,.92)}.welcome-stage{background:radial-gradient(ellipse at 78% 20%,rgba(12,166,168,.14),transparent 38%),linear-gradient(120deg,#fff 0%,#f0f8f8 58%,#e7f1f5 100%);border-color:#d8e8eb;box-shadow:0 14px 36px rgba(11,57,71,.08)}.welcome-word{background:linear-gradient(90deg,#102b40,#087f8c 75%);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome-country{color:#087f8c}.welcome-caption{color:#607b87}.welcome-photo{filter:drop-shadow(0 16px 24px rgba(6,48,59,.18));transition:transform .25s ease}.welcome-photo:hover{transform:translateY(-3px)}.zammler-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 24px}.zammler-shot{margin:0;overflow:hidden;border-radius:16px;background:#102638;position:relative;min-height:150px;box-shadow:0 8px 24px rgba(10,35,52,.12);isolation:isolate}.zammler-shot img{display:block;width:100%;height:100%;min-height:170px;object-fit:cover;transition:transform .35s ease;content-visibility:auto}.zammler-shot:hover img{transform:scale(1.035)}.zammler-shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 13px 12px;color:#fff;font-size:12px;font-weight:700;background:linear-gradient(transparent,rgba(5,19,31,.82));letter-spacing:.02em}.pagehead h1{letter-spacing:-.6px}.btn.primary{background:linear-gradient(135deg,#0b9298,#08717d);border-color:#08717d}.btn.soft{background:#e4f5f5;border-color:#cbe8e9;color:#086b75}.market-card{box-shadow:0 14px 34px rgba(5,19,31,.16)}.salary-result{background:linear-gradient(135deg,#e8f8f7,#edf4ff);border-color:#cce9e7}.salary-result strong{color:#087f8c}
+@media(max-width:900px){.zammler-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.zammler-gallery{gap:9px}.zammler-shot{min-height:120px;border-radius:12px}.zammler-shot img{min-height:125px}.zammler-shot figcaption{font-size:10px;padding:22px 9px 9px}.welcome-stage{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* ZAMMLER section photo covers */
+.section-cover{position:relative;isolation:isolate;overflow:hidden;min-height:142px;margin:0 0 20px;border-radius:18px;background-image:linear-gradient(90deg,rgba(7,25,39,.88) 0%,rgba(7,25,39,.58) 48%,rgba(7,25,39,.12) 100%),var(--cover-image);background-size:cover;background-position:center 46%;box-shadow:0 12px 30px rgba(9,35,48,.13);display:flex;align-items:center;padding:24px 28px;color:#fff}
+.section-cover>div{display:flex;flex-direction:column;gap:8px;max-width:70%}
+.section-cover span{font-size:10px;letter-spacing:2.2px;font-weight:800;color:#7fe1d5}
+.section-cover b{font-size:clamp(17px,2.3vw,25px);line-height:1.18;font-weight:800;text-shadow:0 2px 12px #0005}
+.section-cover>i{position:absolute;right:24px;bottom:17px;font-style:normal;font-size:12px;font-weight:900;letter-spacing:3px;color:#fff9}
+@media(max-width:650px){.section-cover{min-height:118px;padding:18px;border-radius:14px;margin-bottom:15px}.section-cover>div{max-width:85%}.section-cover>i{right:14px;bottom:12px;font-size:10px}}
+@media print{.section-cover{display:none!important}}
+
+/* Global silent background video: stays visible across every tab */
+.global-bg-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;opacity:1;pointer-events:none;background:#0b2634}
+.global-video-shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:rgba(4,18,27,.08)}
+.global-bg-image{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;display:none;pointer-events:none}
+.bg-customize{position:fixed;right:8px;bottom:8px;z-index:30;width:25px;height:25px;border:1px solid #ffffff55;border-radius:50%;background:#0c2638aa;color:#fff;font-size:12px;opacity:.32;padding:0;cursor:pointer}
+.bg-customize:hover{opacity:.95;transform:scale(1.08)}
+.bg-modal{display:none;position:fixed;inset:0;z-index:40;background:#06152299;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:18px}
+.bg-modal.open{display:flex}.bg-modal-card{position:relative;background:#fff;color:#172338;width:min(420px,100%);border-radius:16px;padding:24px;box-shadow:0 18px 60px #0005}.bg-modal-card h2{margin:0 30px 8px 0}.bg-modal-card p{color:#718096;font-size:13px}.bg-modal-close{position:absolute;right:12px;top:10px;border:0;background:#eef2f7;border-radius:50%;width:30px;height:30px;font-size:20px}.bg-file-label{display:block;margin:18px 0 12px;padding:12px;border:1px dashed #9aabc0;border-radius:10px}.bg-file-label input{display:block;width:100%;margin-top:8px}.bg-modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.app{position:relative;z-index:1;background:transparent!important;min-height:100vh}
+.main{background:transparent!important}
+.content{background:transparent!important}
+.home-video-tools{margin:0 0 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.home-video-tools .cardhead{margin-bottom:12px}
+@media(max-width:650px){.bg-customize{right:5px;bottom:5px;width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.global-bg-video{display:none}}
+@media print{.global-bg-video,.global-bg-image,.global-video-shade,.bg-customize,.bg-modal{display:none!important}}
+
+/* Split monthly staff schedule: 1–15 above 16–31 */
+.schedule-halves{display:grid;gap:14px}
+.schedule-half{overflow:auto;border:1px solid #cbd4e1;border-radius:10px;background:#fff}
+.schedule-half-title{font-size:12px;font-weight:800;letter-spacing:.04em;padding:7px 10px;background:#e9f1f4;color:#174d58;border-bottom:1px solid #cbd4e1}
+.schedule{border-collapse:collapse;table-layout:fixed;width:100%;min-width:760px}
+.schedule th,.schedule td{border:1px solid #cbd4e1;text-align:center;padding:0;height:29px;font-size:11px}
+.schedule th{background:#f1f5fb;font-weight:800}
+.schedule .namecol{width:175px;text-align:left;padding:3px 6px;position:sticky;left:0;background:#f8faff;z-index:2}
+.schedule th.namecol{z-index:3}
+.schedule .nameinput{width:100%;border:0;background:transparent;padding:3px 2px;font-size:11px}
+.schedule .role{font-size:9px;color:#8390a4;display:block}
+.schedule .daycell{cursor:pointer;font-weight:800}
+.schedule .daycell.work{background:#e4f6ed;color:#13764f}
+.schedule .daycell.off{background:#fff0ef;color:#b53d42}
+.schedule .daycell:hover{outline:2px solid #7da4f6;outline-offset:-2px}
+@media print{
+ @page{size:A4 portrait;margin:7mm}
+ .schedule-halves{display:grid;gap:5mm}
+ .schedule-half{overflow:visible;border:0;border-radius:0;break-inside:avoid;page-break-inside:avoid}
+ .schedule-half-title{font-size:8pt;padding:1.2mm 1.5mm;background:#e9edf3!important;color:#111;border:0;border-bottom:.3mm solid #333;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .schedule{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
+ .schedule th,.schedule td{height:4.8mm;padding:0;border:.25mm solid #333;font-size:6.2pt;line-height:1}
+ .schedule .namecol,.schedule th:first-child{width:34mm;position:static;padding:0 1mm;font-size:6pt}
+ .schedule .nameinput{font-size:6pt;padding:0;height:auto;color:#111}
+ .schedule .role{display:none}
+ .schedule th{background:#e9edf3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .schedule .daycell.work{background:#d9f1e4!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .schedule .daycell.off{background:#f9dfdf!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .schedule tr{break-inside:avoid}
+ .schedule .daycell{color:#111}
+}
+
+.file-actions,.media-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.media-card .reportphoto{display:block;width:100%;max-height:240px;object-fit:contain;background:#eef2f5;border-radius:10px;margin-top:8px}
+@media(max-width:650px){.file-actions .btn,.media-actions .btn{font-size:11px;padding:7px 9px}.fileitem{gap:8px;flex-wrap:wrap}.file-actions{width:100%}}
+
+.welcome-photo{display:block;width:min(340px,42vw);height:auto;max-height:390px;object-fit:contain;background:transparent!important;border:0!important;box-shadow:none!important;mix-blend-mode:normal}
+@media(max-width:650px){.welcome-photo{width:min(290px,78vw);max-height:330px}}
+/* Layering correction: keep the global background behind all app content */
+.app{position:relative;z-index:1}
+.global-bg-video,.global-bg-image,.global-video-shade{z-index:0}
+/* Smaller, discreet background settings button */
+.bg-customize{width:22px;height:22px;right:7px;bottom:7px;font-size:10px;opacity:.28}
+
+/* ZAMMLER premium visual system: dimensional surfaces and smooth navigation */
+:root{
+ --zam-teal:#087f83;--zam-teal-bright:#12b8ad;--zam-navy:#102638;
+ --zam-orange:#ff8a24;--zam-glass:rgba(255,255,255,.88);
+ --zam-depth:0 16px 38px rgba(11,42,58,.13),0 3px 9px rgba(11,42,58,.07);
+}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.005em}
+.topbar{box-shadow:0 5px 22px rgba(15,43,58,.055);backdrop-filter:blur(14px)}
+.brandmark{background:linear-gradient(145deg,var(--zam-teal-bright),#075b68 72%,var(--zam-orange));box-shadow:inset 0 1px 1px #ffffff88,0 7px 16px #063d4b55;transform:translateZ(0)}
+.brand b,.welcome-word{background:linear-gradient(110deg,#12374a 5%,#087f83 54%,#f18a2d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav button{position:relative;overflow:hidden;transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease}
+.nav button::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--zam-teal-bright),var(--zam-orange));transform:scaleY(0);transition:transform .22s ease}
+.nav button:hover{transform:translateX(3px);background:#ffffff12}
+.nav button.active{background:linear-gradient(110deg,#087f83aa,#1b2940);box-shadow:inset 0 1px #ffffff20,0 6px 15px #07152144;color:#fff}
+.nav button.active::before{transform:scaleY(1)}
+button,.btn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:active,.btn:active{transform:translateY(1px) scale(.985)}
+.btn.primary{background:linear-gradient(135deg,#0b9692,#08616d);border:1px solid #ffffff33;box-shadow:0 6px 14px #087f8338,inset 0 1px #ffffff55}
+.card,.welcome-stage,.section-cover,.zammler-shot,.tablewrap,.schedule-half,.fileitem{
+ box-shadow:var(--zam-depth);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease
+}
+.card:hover,.zammler-shot:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(11,42,58,.16),0 5px 12px rgba(11,42,58,.08)}
+.welcome-stage{
+ background:radial-gradient(ellipse at 80% 12%,rgba(18,184,173,.19),transparent 34%),
+ linear-gradient(125deg,#ffffff 0%,#edf8f7 48%,#fff3e6 100%);
+ border:1px solid #cce8e4;box-shadow:0 22px 50px rgba(7,69,76,.14),inset 0 1px #fff;
+ perspective:1000px
+}
+.welcome-brand{transform:translateZ(32px)}
+.welcome-word{font-weight:950;letter-spacing:.12em;text-shadow:0 8px 22px rgba(8,91,104,.12)}
+.welcome-country{color:#087f83;font-weight:650;text-shadow:0 4px 12px #087f831c}
+.welcome-photo{filter:drop-shadow(0 18px 17px rgba(2,54,59,.25));transform:translateZ(44px);transition:transform .35s ease,filter .35s ease}
+.welcome-stage:hover .welcome-photo{transform:translateZ(54px) rotateY(-3deg) scale(1.025);filter:drop-shadow(0 24px 22px rgba(2,54,59,.28))}
+.welcome-caption{color:#607f87;font-weight:800}
+.section-cover{border:1px solid #ffffff55;box-shadow:0 16px 35px #10263822,inset 0 1px #ffffff40}
+.section-cover b{text-shadow:0 3px 18px #0008;letter-spacing:.01em}
+.zammler-shot{border:1px solid #dce9e9;overflow:hidden;background:linear-gradient(145deg,#fff,#f3fbfa)}
+.zammler-shot img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.zammler-shot:hover img{transform:scale(1.045);filter:saturate(1.08)}
+.pagehead h1{letter-spacing:-.035em;text-shadow:0 2px 12px rgba(16,38,56,.08)}
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0b9993!important;box-shadow:0 0 0 3px rgba(18,184,173,.14)}
+/* Smooth, restrained 3D-feel page transition */
+.section{transform-origin:50% 12%;will-change:opacity,transform}
+.section.page-enter{animation:zammlerPageEnter .38s cubic-bezier(.2,.75,.25,1) both}
+@keyframes zammlerPageEnter{
+ from{opacity:0;transform:perspective(1100px) translateY(13px) rotateX(1.1deg) scale(.992);filter:blur(2px)}
+ to{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0) scale(1);filter:blur(0)}
+}
+.bg-customize{width:20px!important;height:20px!important;right:6px!important;bottom:6px!important;font-size:9px!important;opacity:.20!important;border-color:#ffffff38!important}
+.bg-customize:hover,.bg-customize:focus-visible{opacity:.85!important}
+@media(max-width:650px){
+ .welcome-stage{padding:20px 14px;gap:12px;min-height:260px}
+ .welcome-photo{width:min(250px,68vw);max-height:280px}
+ .welcome-word{letter-spacing:.07em}
+ .card:hover,.zammler-shot:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .section.page-enter{animation:none}
+}
+@media print{.section.page-enter{animation:none}}
+
+/* PP20 productivity calculator */
+.pp20-card{border:1px solid #cce8e4;background:linear-gradient(135deg,#fff 0%,#f3fbfa 62%,#fff8ef 100%)}
+.pp20-tag{font-size:10px;letter-spacing:.1em;font-weight:800;color:#087f83;background:#e1f5f1;border-radius:999px;padding:7px 10px;white-space:nowrap}
+.pp20-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pp20-inputs label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:var(--muted,#667)}
+.pp20-inputs input,.pp20-inputs select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line,#dce5e8);border-radius:10px;background:#fff;color:inherit;font:inherit;font-size:14px}
+.pp20-hours{margin-top:13px;padding:11px 13px;border-radius:10px;background:#f2f6f7;color:#526b78;font-size:13px}
+.pp20-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.pp20-result{margin-top:14px;padding:16px;border-radius:14px;border:1px solid #dce8e8;background:#fff}
+.pp20-result.pass{border-color:#9bd8bc;background:#effaf4}.pp20-result.fail{border-color:#f0b3ae;background:#fff3f1}
+.pp20-result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pp20-score{font-size:clamp(28px,5vw,40px);font-weight:900;letter-spacing:-.04em;color:#12384a;line-height:1.1}
+.pp20-status{font-size:12px;font-weight:900;letter-spacing:.08em;padding:8px 12px;border-radius:999px;background:#d8f3e4;color:#137447}.pp20-result.fail .pp20-status{background:#ffe0dc;color:#a8322b}
+.pp20-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}.pp20-stat{padding:10px;border-radius:10px;background:#ffffffb8}.pp20-stat span{display:block;font-size:11px;color:#647b86}.pp20-stat b{display:block;margin-top:4px;font-size:16px;color:#173b4a}
+@media(max-width:760px){.pp20-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.pp20-stats{grid-template-columns:1fr}}
+@media(max-width:420px){.pp20-inputs{grid-template-columns:1fr}.pp20-tag{display:none}}
+
+
+/* Чистый интерфейс: убраны только декоративные элементы, данные и функции сохранены. */
+.welcome-stage,.zammler-gallery,.section-cover,.bg-customize,.bg-modal,.global-bg-video,.global-bg-image,.global-video-shade{display:none!important}
+.topbar .crumb,.brand small,.sidefoot>div{display:none!important}
+.content{padding-top:22px}
+.pagehead{margin-bottom:16px}
+.pagehead .sub{font-size:13px}
+#homeSection .pagehead .sub{display:none}
+#homeSection .pagehead .status{display:none}
+#homeSection .notice{display:none}
+#homeSection .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+#homeSection .kpis>.card:nth-child(4){display:none}
+#homeSection .grid.two{grid-template-columns:minmax(0,1fr)}
+#homeSection .quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+#settingsSection .card:nth-of-type(2){display:none}
+.nav{gap:4px}
+.nav button{padding:11px 12px}
+.card{box-shadow:0 3px 14px rgba(16,35,58,.045)}
+.card:hover{box-shadow:0 5px 18px rgba(16,35,58,.07)}
+@media(max-width:900px){#homeSection .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.content{padding-top:16px}#homeSection .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#homeSection .quick{grid-template-columns:1fr}.activity-float{right:12px;bottom:12px}}
+
+.profile-hero{display:flex;align-items:center;gap:18px;padding:22px;border-radius:16px;background:linear-gradient(120deg,#101a2b,#263d60);color:#fff;margin-bottom:16px}.profile-avatar{width:88px;height:88px;border-radius:50%;background:#e8efff;color:#2459c5;display:grid;place-items:center;font-size:30px;font-weight:800;overflow:hidden;flex:none;border:3px solid #ffffff55}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.profile-grid label{min-width:0}.profile-grid input,.profile-grid textarea{width:100%}.profile-wide{grid-column:1/-1}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.profile-hint{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:650px){.profile-grid{grid-template-columns:1fr}.profile-wide{grid-column:auto}.topbar{padding:0 12px}.userpill{gap:6px}.userpill .username{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* Compact plus actions for documents and gallery */
+.compact-actions{display:flex;align-items:flex-start;gap:22px;flex-wrap:wrap;padding:2px 0 8px}
+.compact-action{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:78px;padding:0;border:0;background:transparent;color:var(--text,#26364b);font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.compact-plus{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#172b4d;color:#fff;font-size:25px;font-weight:400;box-shadow:0 3px 10px #172b4d24;transition:transform .15s,background .15s}
+.compact-action:hover .compact-plus{background:#bd9138;transform:translateY(-2px)}
+.compact-form{margin-top:12px;padding:12px;background:#f6f8fb;border:1px solid var(--line,#e3e8ef);border-radius:12px}
+.compact-form[hidden]{display:none!important}
+@media(max-width:520px){.compact-actions{gap:18px}.compact-plus{width:40px;height:40px}.compact-action{min-width:72px}}
+
+/* Compact, consistent schedule controls */
+.schedule-toolbar{align-items:flex-end;gap:16px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.schedule-month-field{width:170px;max-width:170px;flex:none}
+.schedule-compact-actions{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.schedule-tool-action{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:68px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:11px;font-weight:650;cursor:pointer}
+.schedule-tool-action .compact-plus{width:38px;height:38px;font-size:22px}
+.schedule-tool-action:hover .compact-plus{background:#bd9138;transform:translateY(-2px)}
+.schedule-tool-action:focus-visible{outline:2px solid #7fa4f4;outline-offset:4px;border-radius:8px}
+.schedule-tool-action .schedule-clear-icon,.schedule-tool-action .schedule-print-icon{font-size:18px}
+@media(max-width:600px){.schedule-toolbar{align-items:flex-start;padding:12px;gap:13px}.schedule-month-field{width:100%;max-width:220px}.schedule-compact-actions{gap:14px}.schedule-tool-action{min-width:62px;font-size:10px}.schedule-tool-action .compact-plus{width:36px;height:36px}}
+
+/* ZAMMLER RO — polished visual refresh */
+.zammler-hero{position:relative;isolation:isolate;min-height:240px;margin:0 0 24px;border-radius:22px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(112deg,#071a2b 0%,#0b3442 56%,#102d3c 100%);border:1px solid #1d5660;box-shadow:0 20px 48px rgba(6,35,48,.19)}
+.zammler-hero-copy{position:relative;z-index:3;padding:30px 34px;max-width:62%;color:#fff}
+.zammler-hero-kicker{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.16em;font-weight:850;color:#8de4dc;margin-bottom:17px}
+.zammler-live-dot{width:7px;height:7px;border-radius:50%;background:#36d6a0;box-shadow:0 0 0 5px #36d6a022,0 0 13px #36d6a0}
+.zammler-hero-title{font-size:clamp(25px,3.1vw,39px);line-height:1.12;letter-spacing:-.045em;font-weight:900}
+.zammler-hero-title em{font-style:normal;color:#70d9d0}
+.zammler-hero-sub{font-size:13px;line-height:1.65;color:#c1d7df;max-width:440px;margin-top:13px}
+.zammler-hero-foot{display:flex;align-items:center;gap:10px;margin-top:20px;color:#9bb8c4;font-size:9px;letter-spacing:.17em;font-weight:800}
+.zammler-hero-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#13b7ad,#08717d);color:white;font-size:15px;font-weight:950;box-shadow:0 5px 15px #00a5a344}
+.zammler-hero-photo{position:absolute;z-index:1;inset:0 0 0 35%;background-image:linear-gradient(90deg,#071a2b 0%,#071a2b55 35%,#071a2b00 72%),url('./assets/hero-warehouse.png');background-size:cover;background-position:center 53%;opacity:.96}
+.zammler-hero-glow{position:absolute;z-index:2;right:-90px;top:-160px;width:420px;height:420px;border-radius:50%;border:1px solid #7fe8dd22;box-shadow:0 0 0 35px #7fe8dd08,0 0 0 75px #7fe8dd05;pointer-events:none}
+#homeSection .pagehead{margin-top:2px}
+#homeSection .kpis>.card{position:relative;overflow:hidden;border-color:#dfeaec;background:linear-gradient(145deg,#fff 0%,#fbfefe 100%)}
+#homeSection .kpis>.card:after{content:"";position:absolute;right:-24px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#0c9c9814,transparent 70%);pointer-events:none}
+#homeSection .kpi-value{color:#123d4b}
+#homeSection .quick button{position:relative;min-height:104px;border-color:#e0ebed;background:linear-gradient(145deg,#fff,#f7fbfb);box-shadow:0 4px 12px #0c35420a}
+#homeSection .quick button:hover{transform:translateY(-2px);border-color:#8ccfca;box-shadow:0 10px 22px #0c6e7014}
+#homeSection .quick button:first-letter{color:#078b8d}
+.section-cover{background-image:linear-gradient(90deg,rgba(5,23,36,.91) 0%,rgba(5,23,36,.60) 53%,rgba(5,23,36,.16) 100%),var(--cover-image);background-position:center 48%;border:1px solid #ffffff22}
+.schedule-toolbar{align-items:center;padding:12px 14px;border:1px solid #e0e9ed;border-radius:15px;background:linear-gradient(110deg,#fff,#f5faf9);box-shadow:0 5px 18px #0b35400a}
+.schedule-month-field input{border-radius:11px;padding:9px 11px;border-color:#d9e6e9}
+.schedule-tool-action{border:1px solid #dce9eb!important;background:#fff!important;border-radius:12px!important;box-shadow:0 3px 9px #0a35400b;transition:all .18s ease}
+.schedule-tool-action:hover{border-color:#82c9c4!important;background:#f1fbfa!important;transform:translateY(-2px)}
+.schedule-scroll,.schedule-half{border-color:#dbe7e9!important;border-radius:14px!important;overflow:hidden;box-shadow:0 6px 20px #123d4b0b}
+.schedule th{background:#edf6f6!important;color:#315965}
+.schedule .namecol{background:#f3f9f9!important}
+.legend{padding:10px 12px;border-radius:11px;background:#f5faf9}
+.card{border-color:#e2eaed}
+@media(max-width:760px){.zammler-hero{min-height:230px;border-radius:17px}.zammler-hero-copy{max-width:78%;padding:23px 20px}.zammler-hero-photo{inset:0 0 0 25%;background-position:58% center}.zammler-hero-title{font-size:clamp(23px,6vw,31px)}.zammler-hero-sub{font-size:12px;max-width:330px}}
+@media(max-width:480px){.zammler-hero{min-height:225px}.zammler-hero-copy{max-width:91%;padding:19px 16px}.zammler-hero-photo{inset:0;background-image:linear-gradient(90deg,#071a2b 0%,#071a2bdc 43%,#071a2b55 100%),url('./assets/hero-warehouse.png');background-position:57% center}.zammler-hero-kicker{font-size:8px;letter-spacing:.12em}.zammler-hero-title{font-size:25px}.zammler-hero-sub{max-width:280px;font-size:11px}.zammler-hero-foot{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.zammler-hero,.schedule-tool-action{transition:none!important}}
+@media print{.zammler-hero{display:none!important}}
+
+</style></head><body>
+<style>
+#zamAuth{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#101a2b,#243b60);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,Arial}
+#zamAuth .authbox{background:#fff;color:#172338;width:min(460px,100%);padding:26px;border-radius:18px;box-shadow:0 24px 80px #0005}
+#zamAuth h2{margin:0 0 6px;font-size:24px}#zamAuth p{color:#718096;margin:0 0 18px}
+#zamAuth input{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:9px;margin:6px 0 12px;font:inherit}
+#zamAuth button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer}
+#zamAuth .primary{background:#2864dc;color:white;width:100%}
+#zamAuth .tabs{display:flex;gap:6px;margin:16px 0}
+#zamAuth .tabs button{flex:1;background:#edf2f8;color:#334155;padding:9px 5px;font-size:13px}
+#zamAuth .tabs button.active{background:#dce8ff;color:#1748a5}
+#zamAuth .muted{font-size:12px;color:#718096;margin-top:12px}
+#zamAuth .notice{font-size:13px;margin:10px 0;color:#b45309;white-space:pre-wrap}
+#zamAuth .setup{background:#f5f8fc;padding:12px;border-radius:10px;margin:12px 0}
+#zamAuth .setup summary{font-weight:700;cursor:pointer}
+#zamAuth .hidden{display:none}
+.activity-float{position:fixed;right:20px;bottom:20px;z-index:9000;font-family:inherit}
+.activity-float-button{display:flex;align-items:center;gap:9px;border:1px solid #cbdde2;border-radius:999px;padding:10px 15px;background:#12384a;color:#fff;box-shadow:0 8px 28px #102b3a30;font:700 13px inherit;cursor:pointer}
+.activity-float-icon{font-size:17px;line-height:1}.activity-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d8f3e4;color:#137447;font-size:11px}
+.activity-popup{position:absolute;right:0;bottom:52px;width:min(340px,calc(100vw - 32px));max-height:min(420px,65vh);overflow:hidden;border:1px solid #dce5e8;border-radius:16px;background:#fff;color:#173344;box-shadow:0 18px 55px #102b3a30}
+.activity-popup[hidden]{display:none}.activity-popup-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 16px;border-bottom:1px solid #e8eef0}.activity-popup-head b{font-size:14px}.activity-popup-head .muted{font-size:11px;margin-top:3px}.activity-popup-close{border:0;background:#f0f4f5;border-radius:8px;width:30px;height:30px;font-size:21px;line-height:1;cursor:pointer;color:#47616d}
+.activity-popup-list{padding:8px 15px 12px;overflow:auto;max-height:330px}.activity-entry{padding:10px 0;border-bottom:1px solid #edf1f2}.activity-entry:last-child{border-bottom:0}.activity-entry b{display:block;font-size:12px;line-height:1.4}.activity-entry time{display:block;margin-top:4px;color:#718792;font-size:10px}
+@media(max-width:600px){.activity-float{right:12px;bottom:12px}.activity-popup{bottom:50px}}
+
+/* ZAMMLER RO — premium A4 schedule print layout */
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body{width:100%;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before{content:"";position:fixed;inset:4mm;border:1.2pt solid #172b3d;pointer-events:none;z-index:999999}
+  .sidebar,.topbar,.no-print,.pagehead .sub,.schedule-toolbar,.legend,.footerhint{display:none!important}
+  .app,.main,.content{display:block!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
+  .section{display:none!important}#scheduleSection{display:block!important;padding:0!important;margin:0!important}
+  #scheduleSection .pagehead{display:block!important;margin:0 0 5mm!important;padding:0!important;text-align:center!important}
+  #scheduleSection .pagehead h1{display:block!important;font-size:17pt!important;line-height:1.15!important;font-weight:900!important;margin:0 0 2mm!important;color:#142b40!important}
+  .print-meta{display:block!important;font-size:16pt!important;line-height:1.15!important;font-weight:900!important;letter-spacing:.02em!important;margin:0 0 4mm!important;text-align:center!important;text-transform:uppercase!important;color:#142b40!important}
+  .print-meta .print-month{display:block!important;font-size:18pt!important;margin:0 0 1mm!important}
+  .print-meta .print-month-kz{display:block!important;font-size:14pt!important;margin:0!important;color:#34566b!important}
+  .section-cover{display:none!important}
+  #scheduleTable{display:grid!important;grid-template-columns:1fr!important;gap:4mm!important;width:100%!important}
+  .schedule-half{display:block!important;overflow:visible!important;border:1px solid #243b50!important;border-radius:0!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .schedule-half-title{display:block!important;font-size:9pt!important;font-weight:900!important;letter-spacing:.04em!important;padding:2mm 2.5mm!important;background:#e8eff5!important;color:#142b40!important;border-bottom:1px solid #243b50!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .schedule-scroll{overflow:visible!important;border:0!important}
+  .schedule{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;margin:0!important}
+  .schedule th,.schedule td{height:6.6mm!important;min-height:6.6mm!important;padding:0 .4mm!important;border:.35pt solid #34495b!important;font-size:7.2pt!important;line-height:1.05!important;text-align:center!important;color:#111!important;white-space:nowrap!important}
+  .schedule th{height:7mm!important;background:#e7edf3!important;font-weight:900!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .schedule .namecol,.schedule th:first-child{width:39mm!important;max-width:39mm!important;text-align:left!important;padding:0 1.5mm!important;background:#f5f8fa!important;position:static!important;font-size:7.2pt!important;font-weight:800!important;white-space:normal!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .schedule .nameinput{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#111!important;font-size:7.2pt!important;line-height:1.1!important;font-weight:800!important}
+  .schedule .role{display:none!important}
+  .schedule tr{break-inside:avoid!important;page-break-inside:avoid!important}
+  .schedule .daycell{font-size:8pt!important;font-weight:900!important;color:#111!important}
+  .schedule .daycell.work{background:#d9f1e4!important;color:#111!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .schedule .daycell.off{background:#f9dfdf!important;color:#111!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .print-footer{display:block!important;margin-top:5mm!important;padding-top:2mm!important;border-top:.5pt solid #7b8994!important;font-size:8pt!important;color:#172b3d!important;text-align:left!important}
+}
+
+</style>
+<div id="zamAuth">
+ <div class="authbox">
+  <h2>ZAMMLER · Кабинет РО</h2>
+  <p>Облачный вход и синхронизация ежедневных отчётов PP20</p>
+  <div id="zamSetup" class="setup">
+   <details open>
+    <summary>Первоначальное подключение Supabase</summary>
+    <label>Project URL<input id="zamUrl" placeholder="https://ваш-проект.supabase.co"></label>
+    <label>Publishable key<input id="zamKey" placeholder="sb_publishable_..." autocomplete="off"></label>
+    <button id="zamConnect" class="primary">Подключить Supabase</button>
+    <div class="muted">Используй только Project URL и Publishable key. Secret key и пароль базы сюда не вводи.</div>
+   </details>
+  </div>
+  <div id="zamAuthForms" class="hidden">
+   <div class="tabs">
+    <button data-tab="login" class="active">Войти</button>
+    <button data-tab="signup">Регистрация</button>
+    <button data-tab="reset">Забыли пароль</button>
+   </div>
+   <div id="zamLogin">
+    <input id="zamEmail" type="email" placeholder="Электронная почта" autocomplete="username">
+    <input id="zamPassword" type="password" placeholder="Пароль" autocomplete="current-password">
+    <button id="zamSignIn" class="primary">Войти в аккаунт</button>
+   </div>
+   <div id="zamSignup" class="hidden">
+    <input id="zamName" placeholder="Имя и фамилия">
+    <input id="zamRegEmail" type="email" placeholder="Электронная почта">
+    <input id="zamRegPassword" type="password" placeholder="Придумайте пароль (не менее 8 символов)">
+    <button id="zamSignUp" class="primary">Создать аккаунт</button>
+   </div>
+   <div id="zamReset" class="hidden">
+    <input id="zamResetEmail" type="email" placeholder="Электронная почта">
+    <button id="zamResetBtn" class="primary">Отправить ссылку восстановления</button>
+   </div>
+  </div>
+  <div id="zamAuthMsg" class="notice" role="status"></div>
+ </div>
+</div>
+
+<video id="homeBgVideo" class="global-bg-video" muted loop playsinline preload="metadata" aria-hidden="true"></video><img id="globalBgImage" class="global-bg-image" alt="" aria-hidden="true"><div class="global-video-shade" aria-hidden="true"></div><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark"><img src="./assets/icon-192.png" alt="ZAMMLER RO" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div><div><b>ZAMMLER</b><small>Kazakhstan · кабинет руководителя</small></div></div><nav class="nav" id="nav">
+<button class="active" data-page="home"><span class="ico">⌂</span>Главная</button><button data-page="schedule"><span class="ico">▦</span>График</button><button data-page="reports"><span class="ico">▥</span>Отчёты</button><button data-page="audit"><span class="ico">✓</span>Аудит</button><button data-page="salary"><span class="ico">₸</span>Зарплата</button><button data-page="files"><span class="ico">▤</span>Документы</button><button data-page="media"><span class="ico">▧</span>Фото и видео</button></nav><div class="sidefoot"><button class="nav-settings" data-page="settings">⚙ Настройки</button></div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mobilemenu" id="menuBtn">☰</button><span class="crumb">Рабочее пространство /</span><strong id="topTitle">Главная</strong></div><button class="userpill" id="openProfile" type="button" aria-label="Открыть профиль"><div class="avatar" id="topAvatar" role="button" tabindex="0" aria-label="Действия с аватаркой">Р</div><span class="username" id="topUserName">Руководитель</span></button></header><div class="avatar-menu no-print" id="avatarMenu" role="menu" aria-label="Действия с аватаркой"><button type="button" id="viewAvatarAction">Посмотреть аватарку</button><button type="button" id="changeAvatarAction">Поменять аватарку</button></div><div class="avatar-viewer no-print" id="avatarViewer" aria-hidden="true"><div class="avatar-viewer-card"><button type="button" class="avatar-viewer-close" id="closeAvatarViewer" aria-label="Закрыть">×</button><img id="avatarViewerImage" alt="Аватар руководителя"></div></div><div class="content">
+<section class="section active" id="homeSection"><button class="bg-customize no-print" id="openBgSettings" title="Настроить фон" aria-label="Настроить фон">⚙</button>
+<div class="bg-modal no-print" id="bgModal" aria-hidden="true"><div class="bg-modal-card"><button class="bg-modal-close" id="closeBgSettings" aria-label="Закрыть">×</button><h2>Фон кабинета ZAMMLER</h2><p>Выбери фотографию или видео. Фон будет виден на всех вкладках.</p><label class="bg-file-label">Выбрать фото или видео<input type="file" id="homeVideoUpload" accept="image/*,video/*"></label><div class="bg-modal-actions"><button class="btn primary" id="saveHomeVideo">Установить фон</button><button class="btn" id="toggleHomeVideo">Пауза видео</button><button class="btn danger" id="removeHomeVideo">Убрать фон</button></div><div class="footerhint" id="homeVideoStatus">Видео запускается без звука. Рекомендуется MP4 или WebP/JPG.</div></div></div><div class="zammler-hero no-print"><div class="zammler-hero-copy"><div class="zammler-hero-kicker"><span class="zammler-live-dot"></span> ZAMMLER RO · РАБОЧЕЕ ПРОСТРАНСТВО</div><div class="zammler-hero-title">Управляйте подразделением<br><em>уверенно и удобно</em></div><div class="zammler-hero-sub">Графики, сотрудники, отчёты и документы — в одном кабинете руководителя.</div><div class="zammler-hero-foot"><span class="zammler-hero-mark">Z</span><span>КАБИНЕТ РУКОВОДИТЕЛЯ</span></div></div><div class="zammler-hero-photo" role="img" aria-label="Современный логистический склад ZAMMLER"></div><div class="zammler-hero-glow"></div></div><div class="welcome-stage"><div class="welcome-brand"><div class="welcome-word">ZAMMLER</div><div class="welcome-country">Kazakhstan</div><div class="welcome-caption">КАБИНЕТ РУКОВОДИТЕЛЯ</div></div><img class="welcome-photo" src="assets/mascot.png" alt="Оригинальная иллюстрация ZAMMLER — три бирюзовых персонажа вместе"><div class="welcome-note">Добро пожаловать в рабочее пространство подразделения</div></div><div class="zammler-gallery" aria-label="Рабочие процессы логистики"><figure class="zammler-shot"><img src="assets/warehouse-sort.jpg" alt="Сортировка посылок на конвейере" loading="lazy" decoding="async"><figcaption>Сортировка и приём товаров</figcaption></figure><figure class="zammler-shot"><img src="assets/delivery-fleet.jpg" alt="Автопарк доставки у логистического центра" loading="lazy" decoding="async"><figcaption>Логистика и доставка</figcaption></figure><figure class="zammler-shot"><img src="assets/warehouse-team.jpg" alt="Сотрудники сканируют посылки на складе" loading="lazy" decoding="async"><figcaption>Команда склада</figcaption></figure><figure class="zammler-shot"><img src="assets/parcel-scanner.jpg" alt="Сканирование штрихкода посылки" loading="lazy" decoding="async"><figcaption>Контроль и обработка отправлений</figcaption></figure></div><div class="pagehead"><div><h1>Главная</h1><div class="sub">Обзор работы подразделения и быстрый доступ к основным разделам</div></div><span class="status ok">Кабинет готов к заполнению</span></div><div class="grid kpis"><div class="card"><div class="kpi-label">Сотрудников в графике</div><div class="kpi-value" id="homeStaff">15</div><div class="kpi-note">Все строки редактируются</div></div><div class="card"><div class="kpi-label">Товаров принято сегодня</div><div class="kpi-value" id="homeGoods">0</div><div class="kpi-note">По последнему дневному отчёту</div></div><div class="card"><div class="kpi-label">Сотрудников вышло</div><div class="kpi-value" id="homeAttendance">0</div><div class="kpi-note">Из 12 приёмщиков и парттайм</div></div><div class="card"><div class="kpi-label">Пункты чек-листа отмечены</div><div class="kpi-value" id="homeAudit">0 / 52</div><div class="kpi-note">Без баллов и процентов</div></div></div><div class="grid two"><div class="card"><div class="cardhead"><h2>Быстрый доступ</h2></div><div class="quick"><button data-go="schedule">▦<b>График сотрудников</b><span>Имена, смены, печать А4</span></button><button data-go="reports">▥<b>Дневной отчёт</b><span>Приём товара и явка</span></button><button data-go="audit">✓<b>Чек-лист недели</b><span>Подготовка к проверке</span></button></div></div></div><div class="notice" style="margin-top:16px">Важно: делай резервные копии в разделе «Настройки».</div></section>
+<section class="section" id="scheduleSection"><div class="pagehead"><div><h1>График сотрудников</h1><div class="sub">Редактируй имена и отмечай каждый день отдельно</div><div class="print-meta hidden" id="printMeta"></div></div><div class="section-cover cover-schedule" style="--cover-image:url(&quot;assets/operations-warehouse.png&quot;)"><div><span>КОМАНДА ZAMMLER</span><b>График смен и работа сотрудников</b></div><i>ZAMMLER</i></div></div><div class="schedule-toolbar no-print"><label class="schedule-month-field">Месяц<input type="month" id="scheduleMonth"></label><div class="schedule-compact-actions"><button type="button" class="schedule-tool-action" id="prevMonth" title="Предыдущий месяц"><span class="compact-plus">‹</span><span>Предыдущий</span></button><button type="button" class="schedule-tool-action" id="nextMonth" title="Следующий месяц"><span class="compact-plus">›</span><span>Следующий</span></button><button type="button" class="schedule-tool-action" id="clearSchedule" title="Очистить отметки месяца"><span class="compact-plus schedule-clear-icon">↺</span><span>Очистить</span></button><button type="button" class="schedule-tool-action" id="printSchedule" title="Распечатать график"><span class="compact-plus schedule-print-icon">▣</span><span>Печать</span></button></div></div><div class="legend no-print"><span><i class="dot" style="background:#d9f1e4"></i>Р — рабочий день</span><span><i class="dot" style="background:#f9dfdf"></i>В — выходной</span><span>Нажимай на клетку: пусто → Р → В → пусто</span></div><div class="schedule-halves" id="scheduleTable"></div><div class="print-footer hidden" id="printFooter">График сотрудников · Подпись руководителя: ____________________</div><div class="footerhint no-print">Все имена можно менять прямо в таблице. Смены и должности указаны в подписи к строке. При печати — А4, книжная ориентация, одна страница.</div></section>
+<section class="section" id="filesSection"><div class="pagehead"><div><h1>Файлы и документы</h1><div class="sub">Загружай и храни рабочие документы</div></div><div class="section-cover cover-files" style="--cover-image:url(&quot;assets/parcel-scanner.jpg&quot;)"><div><span>ДОКУМЕНТООБОРОТ</span><b>Рабочие файлы и важные документы</b></div><i>ZAMMLER</i></div></div><div class="card"><div class="compact-actions"><button type="button" class="compact-action" id="showCreateFolder"><span class="compact-plus">＋</span><span>Создать папку</span></button><button type="button" class="compact-action" id="showUploadDocs"><span class="compact-plus">＋</span><span>Добавить документы</span></button></div><div class="fieldrow compact-form" id="docFolderForm" hidden style="align-items:end;flex-wrap:wrap"><label>Название папки<input id="newDocFolderName" placeholder="Например: Отчёты за декабрь"></label><label>Цвет папки<select id="newDocFolderColor"><option value="#d9a441">Золотой</option><option value="#4b91d1">Синий</option><option value="#48a58b">Зелёный</option><option value="#9b78c9">Фиолетовый</option><option value="#df7d65">Коралловый</option><option value="#82909f">Серый</option></select></label><button class="btn primary" id="createDocFolder">Создать</button></div><div class="footerhint">Папки и документы — аккуратно и по категориям.</div></div><div class="card" style="margin-top:16px"><div class="cardhead"><h2 id="docFolderHeading">Мои документы</h2><span class="muted" id="fileCount">0 файлов</span></div><div class="fieldrow compact-upload" style="align-items:center;flex-wrap:wrap;margin-bottom:12px"><button class="btn" id="docFolderBack" hidden>← Все папки</button><input type="file" id="fileUpload" multiple accept="*/*" hidden><button class="btn primary" id="uploadFiles" hidden>Сохранить документы</button></div><div class="filelist" id="fileList"><div class="empty">Пока нет папок и документов</div></div><div class="footerhint">Документы сохраняются в браузере этого устройства. Для доступа с других устройств потребуется отдельное облачное хранилище.</div></div></section>
+<section class="section" id="mediaSection"><div class="pagehead"><div><h1>Галерея</h1><div class="sub">Фото и видео по альбомам</div></div></div><div class="card"><div class="compact-actions"><button type="button" class="compact-action" id="addPhotoAction"><span class="compact-plus">＋</span><span>Добавить фото</span></button><button type="button" class="compact-action" id="addVideoAction"><span class="compact-plus">＋</span><span>Добавить видео</span></button></div><div class="fieldrow compact-form" id="mediaAlbumForm" hidden><label>Альбом<input id="mediaAlbum" placeholder="Например: Рабочие моменты"></label></div><input type="file" id="mediaUpload" multiple accept="image/*,video/*" hidden><button class="btn primary" id="uploadMedia" hidden>Добавить</button><div class="footerhint">Фото и видео сохраняются в галерее этого устройства.</div></div><div class="fieldrow" style="gap:8px;flex-wrap:wrap;margin:16px 0"><button class="btn primary" data-mediaview="all">Все</button><button class="btn" data-mediaview="photos">Фото</button><button class="btn" data-mediaview="videos">Видео</button><button class="btn" data-mediaview="favorites">Избранное ★</button><button class="btn" data-mediaview="trash">Корзина</button><select id="mediaAlbumFilter" class="input"><option value="">Все альбомы</option></select></div><div class="grid" id="mediaGrid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-top:12px"></div></section>
+<section class="section" id="profileSection"><div class="pagehead"><div><h1>Профиль руководителя</h1><div class="sub">Личные данные и контактная информация</div></div><span class="status ok">Мой профиль</span></div><div class="profile-hero"><div class="profile-avatar" id="profileAvatarPreview" role="button" tabindex="0" aria-label="Действия с аватаркой">Р</div><div><div style="font-size:21px;font-weight:800" id="profileDisplayName">Руководитель</div><div style="color:#c6d4e8" id="profileDisplayRole">Руководитель отделения</div><div style="color:#9fb1ca;font-size:12px;margin-top:5px" id="profileDisplayEmail">Email аккаунта</div></div></div><div class="card"><div class="cardhead"><h2>Основная информация</h2><span class="muted">Заполни данные о себе</span></div><div class="profile-grid"><label class="profile-wide">Фотография профиля<input type="file" id="profilePhoto" accept="image/*"></label><label>Фамилия<input id="profileLastName" autocomplete="family-name" placeholder="Фамилия"></label><label>Имя<input id="profileFirstName" autocomplete="given-name" placeholder="Имя"></label><label>Отчество<input id="profileMiddleName" placeholder="Отчество"></label><label>Должность<input id="profilePosition" value="Руководитель отделения" placeholder="Должность"></label><label>Email аккаунта<input id="profileEmail" type="email" readonly></label><label>Телефон<input id="profilePhone" type="tel" placeholder="+7 ..."></label><label>Рабочий номер / ID сотрудника<input id="profileEmployeeId" placeholder="Табельный номер"></label><label>Подразделение / пункт приёма<input id="profileBranch" placeholder="Название отделения"></label><label>Город<input id="profileCity" placeholder="Город"></label><label>Дата рождения<input id="profileBirthDate" type="date"></label><label>Дата начала работы<input id="profileStartDate" type="date"></label><label class="profile-wide">Адрес / местоположение подразделения<input id="profileAddress" placeholder="Адрес"></label><label class="profile-wide">О себе / дополнительная информация<textarea id="profileAbout" rows="3" placeholder="Дополнительная информация"></textarea></label></div><div class="profile-actions"><button class="btn primary" id="saveProfile">Сохранить профиль</button><button class="btn" id="resetProfilePhoto">Убрать фотографию</button></div><div class="profile-hint" id="profileSaveStatus">Изменения сохраняются в кабинете и синхронизируются через облако, если оно подключено.</div></div></section><section class="section" id="reportsSection"><div class="pagehead"><div><h1>Отчёты и аналитика</h1><div class="sub">Ежедневная фиксация приёма товара и фактической явки</div></div><div class="section-cover cover-reports" style="--cover-image:url(&quot;assets/delivery-fleet.jpg&quot;)"><div><span>ЛОГИСТИКА И ПОКАЗАТЕЛИ</span><b>Ежедневные отчёты и аналитика</b></div><i>ZAMMLER</i></div></div><div class="card pp20-card" id="pp20Calculator" style="margin-bottom:16px"><div class="cardhead"><div><h2>Продуктивность ПП20</h2><div class="muted">Расчёт ШК на один человеко-час · норматив 190</div></div><span class="pp20-tag">PICKUP POINT 20 ALA</span></div><div class="pp20-inputs"><label>Принято товаров, ШК<input type="number" id="pp20Goods" min="0" step="1" inputmode="numeric" placeholder="Например, 20000"></label><label>Приёмщики · 8 часов<input type="number" id="pp20Receivers" min="0" step="1" value="0" inputmode="numeric" placeholder="Количество приёмщиков"></label><label>Парттаймеры · 5 часов<input type="number" id="pp20Parttimers" min="0" step="1" value="0" inputmode="numeric" placeholder="Количество парттаймеров"></label><label>Наёмные · 8 часов<input type="number" id="pp20Hired" min="0" step="1" value="0" inputmode="numeric" placeholder="Количество наёмных"></label></div><div class="pp20-hours" id="pp20Hours">Укажи количество товаров и сотрудников, затем нажми «Рассчитать».</div><div class="pp20-actions"><button class="btn primary" id="pp20Calculate">Рассчитать продуктивность</button><button class="btn" id="pp20Reset">Сбросить</button></div><div class="pp20-result" id="pp20Result" aria-live="polite" hidden></div></div><div class="card"><div class="cardhead"><h2>Новый дневной отчёт</h2><span class="muted">Руководитель, старший приёмщик и уборщик в явку не входят</span></div><div class="grid reportgrid"><label>Дата<input type="date" id="reportDate"></label><label>Принято товаров, шт.<input type="number" id="goodsCount" min="0" step="1" placeholder="Например, 1250"></label><label>Сотрудников вышло (из 12)<input type="number" id="staffCount" min="0" max="12" step="1" placeholder="0–12"></label><label>Приёмщики · 8 часов<input type="number" id="reportReceivers" min="0" step="1" value="0" placeholder="Количество"></label><label>Парттаймеры · 5 часов<input type="number" id="reportParttimers" min="0" step="1" value="0" placeholder="Количество"></label><label>Наёмные · 8 часов<input type="number" id="reportHired" min="0" step="1" value="0" placeholder="Количество"></label></div><div class="fieldrow" style="margin-top:12px"><label>Комментарий / особенности дня<textarea id="reportNote" rows="2" placeholder="При необходимости"></textarea></label><label>Фото товара или склада<input type="file" id="reportPhoto" accept="image/*" multiple></label></div><div style="margin-top:14px"><button class="btn primary" id="saveReport">Сохранить дневной отчёт</button></div></div><div class="grid kpis" style="margin-top:16px"><div class="card"><div class="kpi-label">Всего принято товаров</div><div class="kpi-value" id="totalGoods">0</div><div class="kpi-note">Точная сумма сохранённых дней</div></div><div class="card"><div class="kpi-label">Всего явок сотрудников</div><div class="kpi-value" id="totalAttendance">0</div><div class="kpi-note">Сумма фактической явки по дням</div></div><div class="card"><div class="kpi-label">Дней прошли норматив</div><div class="kpi-value" id="passedDays">0</div><div class="kpi-note">ПП20 · 190 ШК/чел.-час</div></div><div class="card"><div class="kpi-label">Дней с отчётом</div><div class="kpi-value" id="reportDays">0</div><div class="kpi-note">Только сохранённые даты</div></div></div><div class="card" id="pp20MonthSummary" style="margin-top:16px"><div class="cardhead"><div><h2>Накопительный итог ПП20</h2><div class="muted">Обновляется сразу после сохранения или удаления дневного отчёта</div></div><span class="pp20-tag" id="pp20MonthLabel">Текущий месяц</span></div><div class="grid kpis"><div><div class="kpi-label">Всего товаров</div><div class="kpi-value" id="monthGoodsTotal">0</div></div><div><div class="kpi-label">Приёмщики · смены</div><div class="kpi-value" id="monthReceiversTotal">0</div></div><div><div class="kpi-label">Парттаймеры · смены</div><div class="kpi-value" id="monthParttimersTotal">0</div></div><div><div class="kpi-label">Наёмные · смены</div><div class="kpi-value" id="monthHiredTotal">0</div></div></div><div class="pp20-hours" id="monthHoursTotal">Человеко-часы: 0</div><div class="pp20-result" id="monthProductivityResult" aria-live="polite">Пока нет данных для расчёта</div><div class="pp20-actions"><button class="btn primary" id="useMonthInCalculator">Передать месячные данные в калькулятор</button></div></div><div class="market-card" style="margin-top:16px"><div class="market-head"><div><div style="font-size:11px;letter-spacing:.12em;color:#8fa2b9">WAREHOUSE · MONTHLY FLOW</div><div class="market-value" id="marketTotal">0 <span style="font-size:13px;font-weight:500">шт. за месяц</span></div><div class="market-change" id="marketSub">Динамика приёма товаров по дням</div></div><div class="fieldrow"><label style="color:#9aabc0">Месяц графика<input class="market-select" type="month" id="chartMonth"></label><button class="btn" id="exportReports">Экспорт CSV</button></div></div><div id="reportChart"></div><div class="market-bottom"><div class="market-tooltip" id="chartTooltip">Нажми на точку графика, чтобы увидеть показатель за день</div><div style="display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#9aabc0"><span id="chartPeak">Пик: —</span><span id="chartLow">Минимум: —</span></div></div></div><div class="card" style="margin-top:16px"><div class="cardhead"><div><h2>Сохранённые отчёты по дням</h2><div class="muted">Точные показатели за каждую дату и автоматическая проверка норматива</div></div><span class="pp20-tag">Норматив 190 ШК/чел.-час</span></div><div class="tablewrap"><table class="data"><thead><tr><th>Дата</th><th>Товаров принято</th><th>Явка сотрудников</th><th>Человеко-часы</th><th>Продуктивность</th><th>Норматив</th><th>Комментарий</th><th></th></tr></thead><tbody id="reportRows"><tr><td colspan="8" class="empty">Отчётов пока нет</td></tr></tbody></table></div></div></section>
+<section class="section" id="salarySection"><div class="pagehead"><div><h1>Калькулятор зарплаты</h1><div class="sub">Выбери должность и укажи количество фактических выходов за месяц</div></div><div class="section-cover cover-salary" style="--cover-image:url(&quot;assets/warehouse-team.jpg&quot;)"><div><span>КОМАНДА И РАСЧЁТЫ</span><b>Расчёт заработной платы</b></div><i>ZAMMLER</i></div></div><div class="card"><div class="cardhead"><h2>Расчёт за месяц</h2><span class="muted">Суммы в тенге (₸)</span></div><div class="salary-row"><label>Должность<select id="salaryRole"><option value="receiver">Приёмщик</option><option value="senior">Старший приёмщик</option><option value="parttime">Парттайм</option><option value="manager">Руководитель</option><option value="cleaner">Уборщик</option></select></label><label>Количество выходов за месяц<input id="salaryDays" type="number" min="0" max="31" step="1" value="22"></label><label>Оплата за час / оклад<input id="salaryRate" type="text" readonly></label><label>За стаж (более 4 месяцев)<select id="salaryTenure"><option value="no">Нет</option><option value="yes">Да · +10%</option></select></label><label>Аванс Prosper Pay (₸)<input id="salaryAdvance" type="number" min="0" step="1" value="0" placeholder="0"></label><div class="salary-result"><span>К выплате после аванса</span><strong id="salaryTotal">261 360 ₸</strong></div></div><div class="notice" id="salaryFormula" style="margin-top:16px">1 485 ₸ × 8 часов × 22 выхода</div><div class="footerhint">Для приёмщиков и старшего приёмщика расчёт идёт по часовой ставке × 8 часов × количество выходов. Для парттайма — ставка × 5 оплачиваемых часов × выходы. Оклады руководителя и уборщика указаны как фиксированная месячная сумма. Если сотрудник работает больше четырёх месяцев и выбрано «Да», к рассчитанной сумме добавляется 10%.</div></div></section>
+<section class="section" id="auditSection"><div class="pagehead"><div><h1>Подготовка к аудиту</h1><div class="sub">Еженедельный внутренний чек-лист. Отмечай только фактическое состояние.</div></div><div class="section-cover cover-audit" style="--cover-image:url(&quot;assets/warehouse-sort.jpg&quot;)"><div><span>СТАНДАРТЫ ZAMMLER</span><b>Подготовка к внутреннему аудиту</b></div><i>ZAMMLER</i></div><button class="btn primary no-print" id="finishAudit">Завершить неделю и сохранить</button></div><div class="notice" style="margin-bottom:14px">Статусы: «Готово», «Не готово» или без отметки. Баллы и проценты не рассчитываются. Незавершённый список не сбрасывается автоматически.</div><div class="card"><div class="cardhead"><h2>Чек-лист текущей недели</h2><span class="muted" id="auditWeek"></span></div><div class="audit-list" id="auditList"></div></div><div class="card" style="margin-top:16px"><div class="cardhead"><h2>История завершённых недель</h2></div><div id="auditHistory" class="muted">Завершённых недель пока нет.</div></div></section>
+<section class="section" id="settingsSection"><div class="pagehead"><div><h1>Настройки и резервная копия</h1><div class="sub">Сохраняй копию, чтобы не потерять данные</div></div><div class="section-cover cover-settings" style="--cover-image:url(&quot;assets/delivery-fleet.jpg&quot;)"><div><span>УПРАВЛЕНИЕ КАБИНЕТОМ</span><b>Настройки и резервное копирование</b></div><i>ZAMMLER</i></div></div><div class="card"><h2>Резервная копия кабинета</h2><p class="muted">Экспорт включает графики, отчёты, имена сотрудников, историю чек-листов, документы, фото и видео. Храните скачанный файл в надёжном месте.</p><div class="fieldrow"><button class="btn primary" id="backupExport">Скачать резервную копию JSON</button><label>Восстановить из копии<input type="file" id="backupImport" accept=".json,application/json"></label></div></div></section>
+</div></main></div>
+<div class="activity-float no-print" id="activityFloat">
+ <button class="activity-float-button" id="activityToggle" type="button" aria-expanded="false" aria-controls="activityPopup">
+  <span class="activity-float-icon" aria-hidden="true">↻</span><span>Активность</span><span class="activity-count" id="activityCount">0</span>
+ </button>
+ <section class="activity-popup" id="activityPopup" aria-label="Последние активности" hidden>
+  <div class="activity-popup-head"><div><b>Последние активности</b><div class="muted">Недавние действия в кабинете</div></div><button class="activity-popup-close" id="activityClose" type="button" aria-label="Закрыть">×</button></div>
+  <div class="activity-popup-list" id="activityList"><div class="muted">Пока нет записей.</div></div>
+ </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];const KEY='managerCabinet_v1';const today=new Date();const iso=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};const monthKey=d=>d.slice(0,7);const defaultStaff=[['Руководитель','Руководитель'],['Старший приёмщик','Старший приёмщик'],...Array.from({length:10},(_,i)=>[`Приёмщик ${i+1}`,`Приёмщик · ${i<3?'1-я смена':i<6?'2-я смена':'3-я смена'}`]),['Парттайм 1','Парттайм'],['Парттайм 2','Парттайм'],['Уборщик','Уборщик']];
+const auditBase=[
+'На фасаде подразделения размещена вывеска (баннер, лайтбокс) с лого компании и актуальный график работы. Отсутствует сторонняя маркировка и реклама. Входная группа чистая, урна не переполнена, нет мусора.',
+'В зоне обслуживания и зонах, которые в визуальном контакте Продавцов нет следов грязи, мусора и остатков упаковочного материала, которые визуально заметны.',
+'Все сотрудники одеты в корпоративную форму и бейдж. Стажёры носят бейдж «стажёр». Отсутствие бейджа допустимо только сотрудникам, работающим в складской зоне, или наёмного персонала.',
+'В зоне обслуживания минимум 3 приёмщика, в час пик с 16:00 до 19:00 минимум 4. У каждого приёмщика свой отдельный ТСД в исправном состоянии. Имеется вывеска «Экспресс приём».',
+'В период с 16:00 (Рахат с 15:00) до 20:00 в окне Экспресс-приёма отдельный приёмщик.',
+'На каждом рабочем месте (стойке) приёмщика установлены и работают компьютер, весы, чековый принтер, обычный принтер. Рабочие места чистые, нет следов пыли.',
+'В рабочей зоне отсутствуют личные вещи сотрудников (одежда, продукты питания и т. д.).',
+'В зоне обслуживания на видном месте размещён информационный стенд с графиком работы пункта приёма и ближайшими пунктами приёма. Каждое отделение имеет уникальный QR-код на видном месте для продавцов.',
+'В зоне приёма выполняются только процессы приёма и накопления принятых заказов. Не выполняются процессы укрупнения и сортировки.',
+'В зоне приёма заказы размещены в групповой таре (боксы, поддоны, мешки, клетки). Нет заказов, лежащих на полу.',
+'В зоне приёма установлена тара для накопления принятых заказов. Тара заполнена не больше чем на 90%. Заполненная тара вместе с заказами перемещена за пределы зоны приёма, в складскую часть.',
+'При погрузке заказов в авто и при перемещении боксов используются такелажные средства (рохли, тележки).',
+'На пустой групповой таре отсутствует старая маркировка. Направление присваивается только при отправке полной групповой тары в Хаб.',
+'В зоне обслуживания отдельно от рабочего места приёмки, с проходом не менее 70 см, установлена тумба с табличкой «Зона выдачи возвратов» на двух языках и стол с компьютером и чековым принтером. В зоне выдачи возвратов отдельный приёмщик.',
+'В зоне возврата все заказы приняты и размещены в ячейки. Проверка осуществляется путём формирования отчёта через РМ Returns.',
+'В зоне хранения возвратов установлены стеллажи с маркировкой ячеек для заказов до 5 кг и паллеты для тяжёлых товаров с маркировкой ячеек на стене у паллеты. Мелкие заказы размещены в ячейки, тяжёлые товары — на паллетах. Возвратные заказы не лежат на полу.',
+'В зоне хранения возвратов отсутствуют заказы без маркировки и заказы, которые приняты на пункт приёма больше 40 дней. Проверка через отчёт «РМ Returns».',
+'Поиск и выдача возвратов производится по листу отбора (печатная форма). Проверка осуществляется в процессе выдачи возвратов продавцу.',
+'При завершении выдачи возврата сотрудник проводит визуальную идентификацию удостоверения личности получателя и потом только сканирует УДЛ. Проверка осуществляется в процессе выдачи возвратов продавцу.',
+'В складской зоне организована сортировка принятых заказов по направлениям. Направления сортировки обозначены теневой маркировкой. По каждому направлению установлена соответствующая тара (боксы, мешки, клетки).',
+'В момент прохождения проверки не выявлено грубого обращения с принятым грузом: крупногабаритные заказы не перемещают по полу, при манипуляции с грузом нет падений, никто не сидит на грузе и не катается на рохле.',
+'Транспортировочное авто опломбировано сотрудником или водителем в присутствии сотрудника.',
+'При укладке груза в авто длинный негабаритный груз размещён вдоль борта авто, телевизоры размещены «стоя».',
+'В транспортировочном авто все заказы размещены плотно друг к другу (не допускается погрузка насыпью). По завершении погрузки груз зафиксирован.',
+'Работа с утерями. Отсутствуют заказы без сканировки более 20 дней. Проверка осуществляется путём формирования отчёта РМ с проблемным грузом.',
+'Проведена еженедельная инвентаризация заказов. Данный пункт проверяется еженедельно (каждый понедельник).',
+'Качество своевременности за последнюю неделю не менее 98% (на основании отчёта от Kaspi).',
+'Все неопознанные заказы промаркированы датой поступления, вся информация о заказе внесена в систему СРМ. Все проблемные заказы (дубль, отмена, возврат, неопознанные) находятся в специально обозначенной зоне под видеонаблюдением. Заказы размещены в групповой таре со специальной маркировкой. Срок хранения заказа с даты прибытия не превышает 10 рабочих дней.',
+'Система СКУД в рабочем состоянии. Штатные сотрудники осуществляют вход через face-ID.',
+'На внутреннем стенде размещён график транспортировки заказов на Хаб, график работы сотрудников, памятки по ЧТС.',
+'Руководитель отделения провёл вводный инструктаж по безопасности и охране труда для всех сотрудников. Информация о проведении инструктажа подтверждена записями в журнале с подписями сотрудников.',
+'Размещён актуальный график чек-листа уборки, имеется отметка и подпись ответственного за уборку.',
+'В бытовых помещениях нет мусора, следов еды и грязной посуды, грязной одежды или обуви, отсутствует неприятный запах, туалет чистый.',
+'Отсутствуют обоснованные жалобы от партнёров. Фиксация жалоб производится в электронной таблице. Данный пункт оценивается еженедельно (каждый понедельник).',
+'В зоне приёма имеется работающий терминал оплаты.',
+'В зоне обслуживания клиентов размещён рекламный проспект по упаковочным материалам и визитки с актуальными данными.',
+'В зоне обслуживания установлена витрина с упаковочными материалами: витрина устойчива, не имеет загрязнений (пыль, грязь, скотч); все товары промаркированы актуальными ценниками.'
+];
+const extraAudit=['Проверить направления и обозначения городов на приёмных коробках.','Проверить весь склад.','Проверить график уборщика.','Проверить график сотрудников.','Проверить наличие подписей сотрудников в журналах инструктажей по технике безопасности.','Убедиться, что на полу нет товаров.','Проверить, что у всех сотрудников есть бейджи.','Убедиться, что на рабочих столах нет еды, напитков, одежды и посторонних вещей.','Проверить продажу визиток.','Проверить продажу упаковочных материалов.','Проверить чистоту кухни и раздевалки.','Проверить базу на наличие товаров без ячейки.','Проверить базу на наличие товаров старше 40 дней, предназначенных для компенсации или утилизации.','Проверить наличие потерянных товаров и расхождений.','Проверить адреса пунктов приёма (ПП) и отметить, если адреса указаны верно.'];
+let state=load();function load(){try{return JSON.parse(localStorage.getItem(KEY))||{staff:defaultStaff.map(x=>({name:x[0],role:x[1]})),schedules:{},reports:[],audit:{week:weekKey(),items:{},history:[]},activity:[],profile:{}}}catch(e){return {staff:defaultStaff.map(x=>({name:x[0],role:x[1]})),schedules:{},reports:[],audit:{week:weekKey(),items:{},history:[]},activity:[],profile:{}}}}function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshHome();if(!window.zammlerApplyingCloud&&window.zammlerCabinetSync)window.zammlerCabinetSync()}function weekKey(){let d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return iso(d)}function log(msg){state.activity.unshift({at:new Date().toLocaleString('ru-RU'),msg});state.activity=state.activity.slice(0,8);save()}
+function showPage(p){$$('.section').forEach(x=>x.classList.remove('active','page-enter'));const target=$('#'+p+'Section');target.classList.add('active');void target.offsetWidth;target.classList.add('page-enter');$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));const navLabel=$(`.nav button[data-page="${p}"]`)||$(`.nav-settings[data-page="${p}"]`);$('#topTitle').textContent=navLabel?navLabel.textContent.trim():'Настройки';$('#sidebar').classList.remove('open');if(p==='schedule')renderSchedule();if(p==='audit')renderAudit();if(p==='reports')renderReports();if(p==='salary')renderSalary();if(p==='files')renderFiles();if(p==='media')renderMedia();if(p==='profile')renderProfile()}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});$$('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#openProfile').onclick=()=>showPage('profile');
+function monthData(){let m=$('#scheduleMonth').value||iso(today).slice(0,7);return state.schedules[m]||(state.schedules[m]={marks:{}})}function renderSchedule(){
+ let m=$('#scheduleMonth').value||iso(today).slice(0,7);$('#scheduleMonth').value=m;
+ let [y,mo]=m.split('-').map(Number),days=new Date(y,mo,0).getDate(),data=monthData();
+ const halves=[{from:1,to:Math.min(15,days),label:'1–15 ЧИСЛО'},{from:16,to:days,label:'16–'+days+' ЧИСЛО'}];
+ let html='';
+ halves.forEach((half,halfIndex)=>{
+  if(half.from>half.to)return;
+  html+=`<div class="schedule-half"><div class="schedule-half-title">${half.label}</div><table class="schedule" data-half="${halfIndex}"><thead><tr><th class="namecol">Сотрудник</th>`;
+  for(let d=half.from;d<=half.to;d++)html+=`<th>${d}</th>`;
+  html+='</tr></thead><tbody>';
+  state.staff.forEach((s,i)=>{
+   html+=`<tr><td class="namecol"><input class="nameinput" data-name="${i}" value="${esc(s.name)}" aria-label="Имя сотрудника ${i+1}"><span class="role">${esc(s.role)}</span></td>`;
+   for(let d=half.from;d<=half.to;d++){let v=data.marks[i+'-'+d]||'';html+=`<td class="daycell ${v==='Р'?'work':v==='В'?'off':''}" data-cell="${i}-${d}" title="${d}.${mo}.${y}">${v}</td>`}
+   html+='</tr>';
+  });
+  html+='</tbody></table></div>';
+ });
+ $('#scheduleTable').innerHTML=html;
+ const monthsRu=['ЯНВАРЬ','ФЕВРАЛЬ','МАРТ','АПРЕЛЬ','МАЙ','ИЮНЬ','ИЮЛЬ','АВГУСТ','СЕНТЯБРЬ','ОКТЯБРЬ','НОЯБРЬ','ДЕКАБРЬ'];
+ const monthsKz=['ҚАҢТАР','АҚПАН','НАУРЫЗ','СӘУІР','МАМЫР','МАУСЫМ','ШІЛДЕ','ТАМЫЗ','ҚЫРКҮЙЕК','ҚАЗАН','ҚАРАША','ЖЕЛТОҚСАН'];
+ $('#printMeta').innerHTML='<span class="print-month">'+monthsRu[mo-1]+' '+y+'</span><span class="print-month-kz">'+monthsKz[mo-1]+' '+y+'</span>';
+ $('#scheduleTable').onchange=e=>{let n=e.target.dataset.name;if(n!==undefined){state.staff[+n].name=e.target.value.trim();save()}};
+ $('#scheduleTable').oninput=e=>{let n=e.target.dataset.name;if(n!==undefined){state.staff[+n].name=e.target.value;save()}};
+ $('#scheduleTable').onclick=e=>{let c=e.target.closest('[data-cell]');if(!c)return;let [i,d]=c.dataset.cell.split('-'),k=i+'-'+d,v=data.marks[k]||'';data.marks[k]=v===''?'Р':v==='Р'?'В':'';if(!data.marks[k])delete data.marks[k];renderSchedule();save()};
+}
+$('#scheduleMonth').value=iso(today).slice(0,7);$('#scheduleMonth').onchange=renderSchedule;$('#prevMonth').onclick=()=>shiftMonth(-1);$('#nextMonth').onclick=()=>shiftMonth(1);function shiftMonth(n){let d=new Date($('#scheduleMonth').value+'-01T00:00:00');d.setMonth(d.getMonth()+n);$('#scheduleMonth').value=iso(d).slice(0,7);renderSchedule()}$('#clearSchedule').onclick=()=>{if(confirm('Очистить все отметки этого месяца?')){state.schedules[$('#scheduleMonth').value]={marks:{}};renderSchedule();save()}};$('#printSchedule').onclick=()=>{renderSchedule();window.print()};
+const profileFields=['lastName','firstName','middleName','position','phone','employeeId','branch','city','birthDate','startDate','address','about'];
+function profileFullName(){const p=state.profile||{};return [p.lastName,p.firstName,p.middleName].filter(Boolean).join(' ').trim()||'Руководитель'}
+function profileInitials(){const n=profileFullName().split(/\s+/).filter(Boolean);return (n[0]?.[0]||'Р')+(n[1]?.[0]||'')}
+function updateProfileHeader(){const p=state.profile||{},name=profileFullName(),avatar=p.avatar||'';$('#topUserName').textContent=name;$('#topAvatar').innerHTML=avatar?'<img src="'+avatar+'" alt="Аватар">':profileInitials();$('#profileDisplayName').textContent=name;$('#profileDisplayRole').textContent=p.position||'Руководитель отделения';$('#profileDisplayEmail').textContent=p.email||'Email аккаунта';$('#profileAvatarPreview').innerHTML=avatar?'<img src="'+avatar+'" alt="Фото профиля">':profileInitials()}
+function renderProfile(){const p=state.profile||(state.profile={});profileFields.forEach(k=>{const el=$('#profile'+k[0].toUpperCase()+k.slice(1));if(el)el.value=p[k]||''});$('#profileEmail').value=p.email||'';$('#profileSaveStatus').textContent='Заполни информацию и нажми «Сохранить профиль».';updateProfileHeader()}
+$('#profilePhoto').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Выбери изображение.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),max=320,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);state.profile=state.profile||{};state.profile.avatar=c.toDataURL('image/jpeg',.82);updateProfileHeader();save();$('#profileSaveStatus').textContent='Фотография обновлена. Не забудь сохранить профиль.'};img.src=reader.result};reader.readAsDataURL(f)});
+$('#resetProfilePhoto').onclick=()=>{state.profile=state.profile||{};state.profile.avatar='';$('#profilePhoto').value='';updateProfileHeader()};
+function openAvatarMenu(){const menu=$('#avatarMenu');menu.classList.toggle('open')}
+function closeAvatarMenu(){$('#avatarMenu').classList.remove('open')}
+function openAvatarViewer(){const avatar=(state.profile||{}).avatar||'';if(!avatar){alert('Сначала добавь фотографию профиля.');closeAvatarMenu();return}$('#avatarViewerImage').src=avatar;$('#avatarViewer').classList.add('open');$('#avatarViewer').setAttribute('aria-hidden','false');closeAvatarMenu()}
+function chooseNewAvatar(){closeAvatarMenu();$('#profilePhoto').click()}
+['topAvatar','profileAvatarPreview'].forEach(id=>{const el=$('#'+id);el.addEventListener('click',e=>{e.stopPropagation();openAvatarMenu()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAvatarMenu()}})});
+$('#viewAvatarAction').onclick=openAvatarViewer;$('#changeAvatarAction').onclick=chooseNewAvatar;$('#closeAvatarViewer').onclick=()=>{$('#avatarViewer').classList.remove('open');$('#avatarViewer').setAttribute('aria-hidden','true')};$('#avatarViewer').addEventListener('click',e=>{if(e.target===$('#avatarViewer'))$('#closeAvatarViewer').click()});document.addEventListener('click',e=>{if(!e.target.closest('#avatarMenu')&&!e.target.closest('#topAvatar')&&!e.target.closest('#profileAvatarPreview'))closeAvatarMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAvatarMenu();$('#closeAvatarViewer').click()}});
+$('#saveProfile').onclick=async()=>{const p=state.profile||(state.profile={});profileFields.forEach(k=>{const el=$('#profile'+k[0].toUpperCase()+k.slice(1));p[k]=el?.value.trim()||''});p.email=$('#profileEmail').value.trim();save();updateProfileHeader();$('#profileSaveStatus').textContent='Профиль сохранён.';if(window.zammlerUpdateAuthProfile){try{await window.zammlerUpdateAuthProfile(profileFullName())}catch(e){$('#profileSaveStatus').textContent='Профиль сохранён в кабинете. Имя аккаунта Supabase не обновлено: '+e.message}}log('Обновлён профиль руководителя')};
+function refreshHome(){let todayKey=iso(today),r=state.reports.find(x=>x.date===todayKey);$('#homeGoods').textContent=r?Number(r.goods).toLocaleString('ru-RU'):'0';$('#homeAttendance').textContent=r?r.staff:'0';$('#homeStaff').textContent=state.staff.length;let vals=Object.values(state.audit.items||{});$('#homeAudit').textContent=vals.filter(x=>x.status).length+' / '+(auditBase.length+extraAudit.length);const list=$('#activityList');if(list)list.innerHTML=state.activity.length?state.activity.slice(0,8).map(a=>`<div class="activity-entry"><b>${esc(a.msg)}</b><time>${esc(a.at)}</time></div>`).join(''):'<div class="muted" style="padding:12px 0;font-size:12px">Пока нет записей. Здесь будут отображаться последние действия.</div>';const count=$('#activityCount');if(count)count.textContent=String(state.activity.length)}
+const activityToggle=$('#activityToggle'),activityPopup=$('#activityPopup');function setActivityOpen(open){activityPopup.hidden=!open;activityToggle.setAttribute('aria-expanded',String(open))}activityToggle.addEventListener('click',()=>setActivityOpen(activityPopup.hidden));$('#activityClose').addEventListener('click',()=>setActivityOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')setActivityOpen(false)});document.addEventListener('click',e=>{if(!e.target.closest('#activityFloat'))setActivityOpen(false)});
+// IndexedDB for documents and media
+let dbp=new Promise((resolve,reject)=>{let req=indexedDB.open('managerCabinetFiles',1);req.onupgradeneeded=()=>{let db=req.result;db.createObjectStore('files',{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});async function dbAll(){let db=await dbp;return new Promise((res,rej)=>{let q=db.transaction('files').objectStore('files').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}async function dbAdd(file,kind){let db=await dbp;return new Promise((res,rej)=>{let q=db.transaction('files','readwrite').objectStore('files').add({name:file.name,type:file.type,size:file.size,kind,blob:file,created:Date.now()});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}async function dbDelete(id){let db=await dbp;return new Promise((res,rej)=>{let q=db.transaction('files','readwrite').objectStore('files').delete(+id);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}function fmtSize(n){return n<1024? n+' Б':n<1048576?(n/1024).toFixed(1)+' КБ':(n/1048576).toFixed(1)+' МБ'}
+let currentDocFolder=null;
+const docColors=['#d9a441','#4b91d1','#48a58b','#9b78c9','#df7d65','#82909f'];
+async function renderFiles(){
+ const all=(await dbAll()).filter(x=>x.kind==='doc'||x.kind==='docfolder');
+ const folders=all.filter(x=>x.kind==='docfolder');
+ const docs=all.filter(x=>x.kind==='doc'&&(Number(x.folderId||0)===Number(currentDocFolder||0)));
+ const activeFolder=folders.find(x=>String(x.id)===String(currentDocFolder));
+ if(currentDocFolder&&!activeFolder)currentDocFolder=null;
+ $('#docFolderHeading').textContent=activeFolder?activeFolder.name:'Мои документы';
+ $('#docFolderBack').hidden=!activeFolder;
+ $('#fileCount').textContent=docs.length+' документов · '+(activeFolder?'в папке':'всего в этой папке');
+ const folderHtml=!activeFolder?folders.map(f=>`<div class="doc-folder" style="--folder-color:${esc(f.color||docColors[0])}"><div class="doc-folder-icon"></div><div class="doc-folder-main"><b>${esc(f.name)}</b><div class="muted" style="font-size:11px">${all.filter(x=>x.kind==='doc'&&Number(x.folderId||0)===Number(f.id)).length} документов</div></div><div class="doc-folder-actions"><button class="btn primary" data-openfolder="${f.id}">Открыть</button><button class="btn" data-renamefolder="${f.id}">Переименовать</button><button class="btn danger" data-delfolder="${f.id}">Удалить</button></div></div>`).join(''):'';
+ const docsHtml=docs.map(f=>`<div class="fileitem"><div class="doc-file-name"><b>${esc(f.name)}</b><div class="muted" style="font-size:11px">${fmtSize(f.size)} · ${new Date(f.created).toLocaleDateString('ru-RU')}</div></div><div class="file-actions"><button class="btn" data-openfile="${f.id}">Открыть</button><button class="btn" data-savefile="${f.id}">Сохранить</button><button class="btn" data-renamedoc="${f.id}">Переименовать</button><button class="btn danger" data-delfile="${f.id}">Удалить</button></div></div>`).join('');
+ $('#fileList').innerHTML=(folderHtml+docsHtml)||'<div class="empty">'+(activeFolder?'В этой папке пока нет документов':'Создай папку или загрузи документы')+'</div>';
+}
+$('#showCreateFolder').onclick=()=>{$('#docFolderForm').hidden=!$('#docFolderForm').hidden;if(!$('#docFolderForm').hidden)$('#newDocFolderName').focus()};
+$('#showUploadDocs').onclick=()=>$('#fileUpload').click();
+$('#fileUpload').addEventListener('change',()=>{if($('#fileUpload').files.length)$('#uploadFiles').click()});
+$('#addPhotoAction').onclick=()=>{ $('#mediaAlbumForm').hidden=false; $('#mediaUpload').accept='image/*'; $('#mediaUpload').click()};
+$('#addVideoAction').onclick=()=>{ $('#mediaAlbumForm').hidden=false; $('#mediaUpload').accept='video/*'; $('#mediaUpload').click()};
+$('#mediaUpload').addEventListener('change',()=>{if($('#mediaUpload').files.length)$('#uploadMedia').click()});
+$('#createDocFolder').onclick=async()=>{let name=$('#newDocFolderName').value.trim();if(!name)return alert('Введи название папки.');await dbAdd(new Blob([],{type:'application/x-doc-folder'}),'docfolder');let all=await dbAll();let folder=all.filter(x=>x.kind==='docfolder').sort((a,b)=>b.created-a.created)[0];let db=await dbp;await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite'),q=tx.objectStore('files').get(folder.id);q.onsuccess=()=>{let v=q.result;v.name=name;v.color=$('#newDocFolderColor').value;tx.objectStore('files').put(v)};tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});$('#newDocFolderName').value='';renderFiles();log('Создана папка документов: '+name)};
+$('#docFolderBack').onclick=()=>{currentDocFolder=null;renderFiles()};
+$('#uploadFiles').onclick=async()=>{let fs=[...$('#fileUpload').files];if(!fs.length)return alert('Выбери документы.');for(let f of fs){let id=await dbAdd(f,'doc');if(currentDocFolder){let db=await dbp;await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite'),q=tx.objectStore('files').get(id);q.onsuccess=()=>{let v=q.result;v.folderId=currentDocFolder;tx.objectStore('files').put(v)};tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}}$('#fileUpload').value='';renderFiles();log('Сохранены документы: '+fs.length)};
+$('#fileList').onclick=async e=>{let b=e.target.closest('button');if(!b)return;let id=Number(Object.entries(b.dataset).find(([k])=>['openfolder','renamefolder','delfolder','openfile','savefile','renamedoc','delfile'].includes(k))?.[1]);if(!id)return;let all=await dbAll(),item=all.find(x=>Number(x.id)===id);if(!item)return;
+ if(b.dataset.openfolder){currentDocFolder=id;renderFiles();return}
+ if(b.dataset.renamefolder||b.dataset.renamedoc){let name=prompt('Новое название:',item.name);if(name&&name.trim()){let db=await dbp;await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite'),q=tx.objectStore('files').get(id);q.onsuccess=()=>{let v=q.result;v.name=name.trim();tx.objectStore('files').put(v)};tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});renderFiles()}return}
+ if(b.dataset.delfolder){if(!confirm('Удалить папку? Документы из неё останутся и будут перемещены в общий список.'))return;let db=await dbp;await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite'),st=tx.objectStore('files');for(let f of all){if(f.kind==='doc'&&Number(f.folderId||0)===id){f.folderId=0;st.put(f)}}st.delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});renderFiles();return}
+ if(b.dataset.openfile){let u=URL.createObjectURL(item.blob);let w=window.open(u,'_blank');if(!w){let a=document.createElement('a');a.href=u;a.download=item.name;a.click()}setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+ if(b.dataset.savefile){let u=URL.createObjectURL(item.blob),a=document.createElement('a');a.href=u;a.download=item.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+ if(b.dataset.delfile&&confirm('Удалить документ?')){await dbDelete(id);renderFiles()}
+};
+
+
+// Global background image/video for every tab; saved in IndexedDB on this device.
+let homeVideoUrl=null,homeBgType=null;
+const bgModal=$('#bgModal');
+$('#openBgSettings').onclick=()=>{bgModal.classList.add('open');bgModal.setAttribute('aria-hidden','false')};
+$('#closeBgSettings').onclick=()=>{bgModal.classList.remove('open');bgModal.setAttribute('aria-hidden','true')};
+bgModal.addEventListener('click',e=>{if(e.target===bgModal)$('#closeBgSettings').click()});
+async function loadHomeBackgroundVideo(){
+ try{
+  const items=(await dbAll()).filter(x=>x.kind==='homebgmedia').sort((a,b)=>b.created-a.created);
+  const item=items[0],video=$('#homeBgVideo'),image=$('#globalBgImage');
+  video.pause();video.removeAttribute('src');video.load();image.removeAttribute('src');image.style.display='none';
+  if(homeVideoUrl){URL.revokeObjectURL(homeVideoUrl);homeVideoUrl=null}
+  if(!item){$('#homeVideoStatus').textContent='Фон не выбран';return}
+  homeVideoUrl=URL.createObjectURL(item.blob);
+  if(item.type.startsWith('video/')){
+   video.src=homeVideoUrl;video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.style.display='block';video.load();video.play().catch(()=>{});
+   homeBgType='video';$('#toggleHomeVideo').style.display='inline-block';
+  }else if(item.type.startsWith('image/')){
+   video.style.display='none';image.src=homeVideoUrl;image.style.display='block';homeBgType='image';$('#toggleHomeVideo').style.display='none';
+  }
+  $('#homeVideoStatus').textContent='Установлено: '+item.name;
+  for(const extra of items.slice(1))await dbDelete(extra.id);
+ }catch(e){console.warn('Ошибка загрузки фона',e)}
+}
+$('#saveHomeVideo').onclick=async()=>{
+ const f=$('#homeVideoUpload').files[0];if(!f)return alert('Сначала выбери фото или видео.');
+ if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))return alert('Выбери изображение или видео.');
+ if(f.size>100*1024*1024)return alert('Файл больше 100 МБ. Выбери файл поменьше.');
+ try{for(const v of (await dbAll()).filter(x=>x.kind==='homebgmedia'||x.kind==='homebgvideo'))await dbDelete(v.id);
+ await dbAdd(f,'homebgmedia');$('#homeVideoUpload').value='';await loadHomeBackgroundVideo();log('Изменён фон кабинета');}
+ catch(e){alert('Не удалось сохранить файл. Попробуй изображение или MP4 меньшего размера.')}
+};
+$('#toggleHomeVideo').onclick=()=>{const v=$('#homeBgVideo');if(!v.src)return;if(v.paused){v.play().catch(()=>{});$('#toggleHomeVideo').textContent='Пауза видео'}else{v.pause();$('#toggleHomeVideo').textContent='Продолжить видео'}};
+$('#removeHomeVideo').onclick=async()=>{
+ if(!confirm('Убрать фоновое фото или видео?'))return;
+ for(const v of (await dbAll()).filter(x=>x.kind==='homebgmedia'||x.kind==='homebgvideo'))await dbDelete(v.id);
+ const video=$('#homeBgVideo'),image=$('#globalBgImage');video.pause();video.removeAttribute('src');video.load();image.removeAttribute('src');image.style.display='none';
+ if(homeVideoUrl)URL.revokeObjectURL(homeVideoUrl);homeVideoUrl=null;homeBgType=null;$('#homeVideoStatus').textContent='Фон не выбран';$('#toggleHomeVideo').textContent='Пауза видео';
+};
+let mediaView='all';
+document.querySelectorAll('[data-mediaview]').forEach(b=>b.onclick=()=>{mediaView=b.dataset.mediaview;document.querySelectorAll('[data-mediaview]').forEach(x=>x.classList.toggle('primary',x===b));renderMedia()});
+$('#uploadMedia').onclick=async()=>{let fs=[...$('#mediaUpload').files];if(!fs.length)return alert('Выбери фото или видео.');let album=$('#mediaAlbum').value.trim()||'Без альбома';for(let f of fs){let id=await dbAdd(f,'media');let db=await dbp;await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite'),q=tx.objectStore('files').get(id);q.onsuccess=()=>{let v=q.result;v.album=album;v.favorite=false;v.trashed=false;tx.objectStore('files').put(v)};tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}$('#mediaUpload').value='';renderMedia();log('Добавлены фото/видео: '+fs.length)};
+async function renderMedia(){
+ let all=(await dbAll()).filter(x=>x.kind==='media'),albums=[...new Set(all.filter(x=>!x.trashed).map(x=>x.album||'Без альбома'))].sort(),sel=$('#mediaAlbumFilter'),prev=sel.value;
+ sel.innerHTML='<option value="">Все альбомы</option>'+albums.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');sel.value=albums.includes(prev)?prev:'';
+ let fs=all.filter(f=>{let isVideo=(f.type||'').startsWith('video/');if(mediaView==='photos'&&isVideo)return false;if(mediaView==='videos'&&!isVideo)return false;if(mediaView==='favorites'&&!f.favorite)return false;if(mediaView==='trash'&&!f.trashed)return false;if(mediaView!=='trash'&&f.trashed)return false;if(sel.value&&(f.album||'Без альбома')!==sel.value)return false;return true}).sort((a,b)=>(b.created||0)-(a.created||0));
+ $('#mediaGrid').innerHTML=fs.length?fs.map(f=>{let u=URL.createObjectURL(f.blob);return `<div class="card media-card"><div style="font-weight:600;word-break:break-word">${esc(f.name)}</div><div class="muted" style="font-size:12px;margin:4px 0">Альбом: ${esc(f.album||'Без альбома')}</div>${(f.type||'').startsWith('image/')?`<img class="reportphoto" src="${u}" alt="${esc(f.name)}">`:`<video class="reportphoto" src="${u}" controls playsinline></video>`}<div class="fieldrow media-actions" style="margin-top:8px;flex-wrap:wrap"><span class="muted">${fmtSize(f.size)}</span>${f.trashed?`<button class="btn" data-restoremedia="${f.id}">Восстановить</button><button class="btn danger" data-permdelmedia="${f.id}">Удалить навсегда</button>`:`<button class="btn" data-favmedia="${f.id}">${f.favorite?'★ В избранном':'☆ В избранное'}</button><button class="btn" data-savemedia="${f.id}">Сохранить</button><button class="btn danger" data-delmedia="${f.id}">В корзину</button>`}</div></div>`}).join(''):'<div class="card empty">В этом разделе пока пусто</div>';
+ $('#mediaGrid').onclick=async e=>{let b=e.target.closest('button');if(!b)return;let id=Number(b.dataset.favmedia||b.dataset.delmedia||b.dataset.savemedia||b.dataset.restoremedia||b.dataset.permdelmedia);if(!id)return;let f=all.find(x=>x.id===id);if(!f)return;if(b.dataset.savemedia){let u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);return}if(b.dataset.permdelmedia){if(confirm('Удалить файл навсегда?'))await dbDelete(id)}else{let db=await dbp;await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite'),st=tx.objectStore('files'),q=st.get(id);q.onsuccess=()=>{let v=q.result;if(b.dataset.favmedia)v.favorite=!v.favorite;if(b.dataset.delmedia)v.trashed=true;if(b.dataset.restoremedia)v.trashed=false;st.put(v)};tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}renderMedia()};
+}
+$('#mediaAlbumFilter').onchange=renderMedia;
+$('#reportDate').value=iso(today);$('#saveReport').onclick=async()=>{let date=$('#reportDate').value,goods=Number($('#goodsCount').value),staff=Number($('#staffCount').value||0),receivers=Number($('#reportReceivers').value||0),parttimers=Number($('#reportParttimers').value||0),hired=Number($('#reportHired').value||0);if(!date||!Number.isFinite(goods)||goods<0||!Number.isInteger(goods))return alert('Укажи корректное количество товаров.');if(!Number.isInteger(staff)||staff<0||staff>12)return alert('Явка должна быть от 0 до 12 человек.');if(![receivers,parttimers,hired].every(n=>Number.isInteger(n)&&n>=0))return alert('Количество сотрудников должно быть целым числом не меньше нуля.');let photos=[];for(let f of $('#reportPhoto').files){let id=await dbAdd(f,'reportphoto');photos.push(id)}let prev=state.reports.find(x=>x.date===date);let item={...(prev||{}),date,goods,staff,receivers,parttimers,hired,note:$('#reportNote').value,photos:photos.length?photos:(prev?.photos||[])};let idx=state.reports.findIndex(x=>x.date===date);if(idx>=0)state.reports[idx]=item;else state.reports.push(item);state.reports.sort((a,b)=>a.date.localeCompare(b.date));$('#goodsCount').value='';$('#staffCount').value='';$('#reportReceivers').value='0';$('#reportParttimers').value='0';$('#reportHired').value='0';$('#reportNote').value='';$('#reportPhoto').value='';save();renderReports();if(window.zammlerCloudSync)await window.zammlerCloudSync();log('Сохранён дневной отчёт за '+date)};function renderReports(){let arr=[...state.reports].sort((a,b)=>a.date.localeCompare(b.date)),sum=arr.reduce((s,x)=>s+(Number(x.goods)||0),0),attendance=arr.reduce((s,x)=>s+(Number(x.staff)||0),0),passed=0;$('#totalGoods').textContent=sum.toLocaleString('ru-RU');$('#totalAttendance').textContent=attendance.toLocaleString('ru-RU');$('#reportDays').textContent=arr.length;const daily=arr.map(x=>{let receivers=Number(x.receivers)||0,parttimers=Number(x.parttimers)||0,hired=Number(x.hired)||0,hours=receivers*8+parttimers*5+hired*8,goods=Number(x.goods)||0,prod=hours?goods/hours:null,ok=prod!==null&&prod>=190;if(ok)passed++;return {...x,receivers,parttimers,hired,hours,prod,ok}});$('#passedDays').textContent=passed.toLocaleString('ru-RU');$('#reportRows').innerHTML=daily.length?daily.slice().reverse().map(x=>`<tr><td><b>${x.date}</b></td><td><b>${Number(x.goods||0).toLocaleString('ru-RU')}</b></td><td>${Number(x.staff)||0} / 12</td><td>${x.hours.toLocaleString('ru-RU')} ч</td><td>${x.prod===null?'—':x.prod.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ШК/чел.-ч'}</td><td>${x.prod===null?'<span class="status pending">НЕТ ДАННЫХ</span>':x.ok?'<span class="status ok">ПРОШЛИ</span>':'<span class="status bad">НЕ ПРОШЛИ</span>'}</td><td>${esc(x.note||'—')}</td><td><button class="btn danger" data-delreport="${x.date}">Удалить</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">Отчётов пока нет</td></tr>';$('#reportRows').onclick=e=>{let b=e.target.closest('[data-delreport]');if(b&&confirm('Удалить отчёт?')){state.reports=state.reports.filter(x=>x.date!==b.dataset.delreport);save();renderReports();if(window.zammlerCloudDelete)window.zammlerCloudDelete(b.dataset.delreport)}};let month=($('#chartMonth')?.value||$('#reportDate').value||iso(today)).slice(0,7),mi=arr.filter(x=>x.date.startsWith(month)),mg=mi.reduce((s,x)=>s+(Number(x.goods)||0),0),mr=mi.reduce((s,x)=>s+(Number(x.receivers)||0),0),mp=mi.reduce((s,x)=>s+(Number(x.parttimers)||0),0),mh=mi.reduce((s,x)=>s+(Number(x.hired)||0),0),hours=mr*8+mp*5+mh*8,prod=hours?mg/hours:0;$('#pp20MonthLabel').textContent=month;$('#monthGoodsTotal').textContent=mg.toLocaleString('ru-RU');$('#monthReceiversTotal').textContent=mr.toLocaleString('ru-RU');$('#monthParttimersTotal').textContent=mp.toLocaleString('ru-RU');$('#monthHiredTotal').textContent=mh.toLocaleString('ru-RU');$('#monthHoursTotal').textContent=`Человеко-часы: ${hours.toLocaleString('ru-RU')} (приёмщики ${mr*8} ч · парттаймеры ${mp*5} ч · наёмные ${mh*8} ч)`;$('#monthProductivityResult').innerHTML=hours?`Продуктивность: <b>${prod.toFixed(2).replace('.',',')} ШК/чел.-час</b> · выполнение норматива: <b>${(prod/190*100).toFixed(2).replace('.',',')}%</b> · ${prod>=190?'<span style="color:#15803d">ПРОШЛИ</span>':'<span style="color:#b91c1c">НЕ ПРОШЛИ</span>'}`:'Пока нет данных для расчёта';drawMarketChart()}
+$('#useMonthInCalculator').onclick=()=>{let month=($('#chartMonth')?.value||$('#reportDate').value||iso(today)).slice(0,7),mi=state.reports.filter(x=>x.date.startsWith(month));$('#pp20Goods').value=mi.reduce((s,x)=>s+x.goods,0);$('#pp20Receivers').value=mi.reduce((s,x)=>s+(Number(x.receivers)||0),0);$('#pp20Parttimers').value=mi.reduce((s,x)=>s+(Number(x.parttimers)||0),0);$('#pp20Hired').value=mi.reduce((s,x)=>s+(Number(x.hired)||0),0);calculatePP20();$('#pp20Calculator').scrollIntoView({behavior:'smooth',block:'center'})};
+function drawMarketChart(){let input=$('#chartMonth');if(!input.value)input.value=($('#reportDate').value||iso(today)).slice(0,7);let [yy,mm]=input.value.split('-').map(Number),days=new Date(yy,mm,0).getDate(),monthPrefix=input.value,items=state.reports.filter(x=>x.date.startsWith(monthPrefix)),map=new Map(items.map(x=>[Number(x.date.slice(8,10)),Number(x.goods)])),values=[...map.entries()].sort((a,b)=>a[0]-b[0]),sum=values.reduce((a,b)=>a+b[1],0);$('#marketTotal').innerHTML=sum.toLocaleString('ru-RU')+' <span style="font-size:13px;font-weight:500">шт. за месяц</span>';$('#marketSub').textContent=values.length+' дней с отчётами · даты 1–'+days;let peak=values.length?values.reduce((a,b)=>b[1]>a[1]?b:a):null,low=values.length?values.reduce((a,b)=>b[1]<a[1]?b:a):null;$('#chartPeak').textContent=peak?'Пик: '+peak[1].toLocaleString('ru-RU')+' шт. · '+peak[0]+' число':'Пик: —';$('#chartLow').textContent=low?'Минимум: '+low[1].toLocaleString('ru-RU')+' шт. · '+low[0]+' число':'Минимум: —';if(!values.length){$('#reportChart').innerHTML='<div class="market-empty">За этот месяц пока нет дневных отчётов.<br>Добавь отчёты — линия появится автоматически.</div>';$('#chartTooltip').textContent='Нет данных для отображения';return}let W=1000,H=300,L=54,R=18,T=22,B=38,plotW=W-L-R,plotH=H-T-B,max=Math.max(1,...values.map(v=>v[1])),min=Math.min(0,...values.map(v=>v[1])),range=Math.max(1,max-min),x=d=>L+(d-1)/(Math.max(1,days-1))*plotW,y=v=>T+(max-v)/range*plotH,pts=values.map(([d,v])=>[x(d),y(v),d,v]),line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '),area=line+' L '+pts[pts.length-1][0].toFixed(1)+' '+(T+plotH)+' L '+pts[0][0].toFixed(1)+' '+(T+plotH)+' Z';let grid='';for(let i=0;i<5;i++){let gy=T+i*plotH/4,gv=Math.round(max-i*max/4);grid+=`<line class="market-grid" x1="${L}" y1="${gy}" x2="${W-R}" y2="${gy}"/><text x="${L-9}" y="${gy+3}" text-anchor="end">${gv.toLocaleString('ru-RU')}</text>`}let ticks=[1,Math.ceil(days*.25),Math.ceil(days*.5),Math.ceil(days*.75),days];let labels=ticks.map(d=>`<text x="${x(d)}" y="${H-10}" text-anchor="middle">${d}</text>`).join('');let dots=pts.map(p=>`<circle class="market-dot" tabindex="0" role="button" aria-label="${p[2]} число: ${p[3]} товаров" data-day="${p[2]}" data-value="${p[3]}" cx="${p[0]}" cy="${p[1]}" r="${p[2]===peak[0]?7:5}"><title>${p[2]} число · ${p[3].toLocaleString('ru-RU')} товаров</title></circle>`).join('');$('#reportChart').innerHTML=`<svg class="market-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Биржевой график количества принятых товаров с 1 по ${days} число">${grid}<defs><linearGradient id="marketFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#42d6a0" stop-opacity=".27"/><stop offset="1" stop-color="#42d6a0" stop-opacity="0"/></linearGradient></defs><path class="market-area" d="${area}"/><path class="market-line" d="${line}"/>${dots}${labels}</svg>`;let show=(d,v)=>$('#chartTooltip').textContent=new Date(yy,mm-1,d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' · '+Number(v).toLocaleString('ru-RU')+' товаров';$('#reportChart').querySelectorAll('.market-dot').forEach(el=>{el.addEventListener('click',()=>show(+el.dataset.day,+el.dataset.value));el.addEventListener('focus',()=>show(+el.dataset.day,+el.dataset.value));el.addEventListener('mouseenter',()=>show(+el.dataset.day,+el.dataset.value))});show(peak[0],peak[1])}
+$('#chartMonth').value=iso(today).slice(0,7);$('#chartMonth').addEventListener('change',()=>{drawMarketChart();renderReports()});
+// PP20: employee counts are entered manually; receivers/hired work 8h, part-timers 5h.
+
+function calculatePP20(){const goodsRaw=$('#pp20Goods').value,goods=Number(goodsRaw),receiversRaw=$('#pp20Receivers').value,parttimersRaw=$('#pp20Parttimers').value,hiredRaw=$('#pp20Hired').value,receivers=Number(receiversRaw),parttimers=Number(parttimersRaw),hired=Number(hiredRaw);if(goodsRaw===''||!Number.isInteger(goods)||goods<0){alert('Введи целое неотрицательное количество принятых товаров.');return}if([receiversRaw,parttimersRaw,hiredRaw].some(v=>v==='' )||![receivers,parttimers,hired].every(v=>Number.isInteger(v)&&v>=0)){alert('Укажи целое неотрицательное количество сотрудников в каждой категории.');return}const receiverHours=receivers*8,partHours=parttimers*5,hiredHours=hired*8,totalHours=receiverHours+partHours+hiredHours;if(totalHours===0){alert('Выбери хотя бы одного сотрудника.');return}const productivity=goods/totalHours,percent=productivity/190*100,delta=productivity-190,passed=productivity>=190;$('#pp20Hours').textContent=`Человеко-часы: ${receivers} приёмщиков × 8 = ${receiverHours} ч · ${parttimers} парттаймеров × 5 = ${partHours} ч · ${hired} наёмных × 8 = ${hiredHours} ч · Итого ${totalHours} ч`;const result=$('#pp20Result');result.hidden=false;result.className='pp20-result '+(passed?'pass':'fail');result.innerHTML=`<div class="pp20-result-top"><div><div class="muted" style="font-size:12px">Фактическая продуктивность</div><div class="pp20-score">${productivity.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})} <span style="font-size:14px;font-weight:650">ШК/чел.-час</span></div></div><div class="pp20-status">${passed?'ПРОШЛИ НОРМАТИВ':'НЕ ПРОШЛИ НОРМАТИВ'}</div></div><div class="pp20-stats"><div class="pp20-stat"><span>Норматив</span><b>190 ШК/чел.-час</b></div><div class="pp20-stat"><span>Выполнение</span><b>${percent.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})}%</b></div><div class="pp20-stat"><span>${passed?'Выше норматива':'До норматива'}</span><b>${Math.abs(delta).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})} ШК/чел.-час</b></div></div>`}
+$('#pp20Calculate').onclick=calculatePP20;$('#pp20Reset').onclick=()=>{$('#pp20Goods').value='';$('#pp20Receivers').value='0';$('#pp20Parttimers').value='0';$('#pp20Hired').value='0';$('#pp20Hours').textContent='Укажи количество товаров и сотрудников, затем нажми «Рассчитать».';$('#pp20Result').hidden=true};
+
+$('#exportReports').onclick=()=>{let rows=[['Дата','Товаров принято','Явка','Приёмщики','Парттаймеры','Наёмные','Комментарий'],...state.reports.map(x=>[x.date,x.goods,x.staff,x.receivers||0,x.parttimers||0,x.hired||0,x.note||''])];download('otchyoty.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8')};function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function auditItems(){return [...auditBase,...extraAudit]}function ensureAudit(){let wk=weekKey();if(!state.audit)state.audit={week:wk,items:{},history:[]};if(!state.audit.items)state.audit.items={};if(!state.audit.history)state.audit.history=[];if(!state.audit.week)state.audit.week=wk;$('#auditWeek').textContent='Неделя с '+state.audit.week.split('-').reverse().join('.');}function renderAudit(){ensureAudit();$('#auditList').innerHTML=auditItems().map((t,i)=>{let v=state.audit.items[i]||{};return `<div class="audit-item"><div class="audit-num">${i+1}</div><div class="audit-text">${esc(t)}${v.comment?`<div class="muted" style="margin-top:6px">${esc(v.comment)}</div>`:''}</div><div class="audit-actions"><button class="btn audit-done ${v.status==='Готово'?'chosen':''}" data-audit="${i}" data-status="Готово">Готово</button><button class="btn audit-failed ${v.status==='Не готово'?'chosen':''}" data-audit="${i}" data-status="Не готово">Не готово</button><button class="btn" data-audit="${i}" data-status="">—</button></div><input class="audit-comment" data-comment="${i}" placeholder="Комментарий (необязательно)" value="${esc(v.comment||'')}"></div>`}).join('');$('#auditList').onclick=e=>{let b=e.target.closest('[data-audit]');if(!b)return;let i=b.dataset.audit;state.audit.items[i]=state.audit.items[i]||{};if(b.dataset.status)state.audit.items[i].status=b.dataset.status;else delete state.audit.items[i].status;renderAudit();save()};$('#auditList').onchange=e=>{let i=e.target.dataset.comment;if(i!==undefined){state.audit.items[i]=state.audit.items[i]||{};state.audit.items[i].comment=e.target.value;save()}};$('#auditHistory').innerHTML=state.audit.history.length?state.audit.history.slice().reverse().map(h=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>Неделя с ${h.week}</b> · ${h.done} пунктов «Готово» · ${h.notdone} «Не готово» · ${h.blank} без отметки <button class="btn" data-viewaudit="${h.id}">Посмотреть</button></div>`).join(''):'Завершённых недель пока нет.';$('#auditHistory').onclick=e=>{let b=e.target.closest('[data-viewaudit]');if(b){let h=state.audit.history.find(x=>x.id===b.dataset.viewaudit);if(h)alert(auditItems().map((t,i)=>`${i+1}. ${t}\nСтатус: ${h.items[i]?.status||'Без отметки'}${h.items[i]?.comment?'\nКомментарий: '+h.items[i].comment:''}`).join('\n\n'))}}}
+$('#finishAudit').onclick=()=>{if(!confirm('Сохранить текущий чек-лист в историю и начать новый?'))return;let items=JSON.parse(JSON.stringify(state.audit.items));let vals=Object.values(items);state.audit.history.push({id:String(Date.now()),week:state.audit.week,items,done:vals.filter(x=>x.status==='Готово').length,notdone:vals.filter(x=>x.status==='Не готово').length,blank:auditItems().length-vals.filter(x=>x.status).length,finished:iso(today)});state.audit.week=weekKey();state.audit.items={};save();renderAudit();log('Завершён и сохранён недельный чек-лист')};
+async function blobToBase64(blob){const bytes=new Uint8Array(await blob.arrayBuffer());let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(binary)}
+function base64ToBlob(data,type){const binary=atob(data),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:type||'application/octet-stream'})}
+function replaceAllDbFiles(records){return dbp.then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite'),store=tx.objectStore('files');store.clear();for(const f of records||[]){const rec={name:f.name,type:f.type,size:f.size,kind:f.kind,blob:base64ToBlob(f.data,f.type),created:f.created||Date.now()};if(Number.isFinite(f.id))rec.id=f.id;store.put(rec)}tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)}))}
+$('#backupExport').onclick=async()=>{const btn=$('#backupExport');btn.disabled=true;btn.textContent='Подготовка копии…';try{const files=await dbAll(),packed=[];for(const f of files)packed.push({id:f.id,name:f.name,type:f.type,size:f.size,kind:f.kind,created:f.created,data:await blobToBase64(f.blob)});const payload={format:'zammler-manager-cabinet-backup',version:2,exportedAt:new Date().toISOString(),state,files:packed};download('zammler-kabinet-backup-'+iso(new Date())+'.json',JSON.stringify(payload),'application/json');alert('Резервная копия создана. Сохраните файл также в облаке или на другом устройстве.')}catch(err){console.error(err);alert('Не удалось создать копию. Проверьте свободное место и повторите попытку.')}finally{btn.disabled=false;btn.textContent='Скачать резервную копию JSON'}};
+$('#backupImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.state||!Array.isArray(d.state.staff))throw Error('Некорректная копия');if(!confirm('Восстановить данные из этой копии? Текущие данные кабинета будут заменены.'))return;state=d.state;if(Array.isArray(d.files))await replaceAllDbFiles(d.files);save();renderSchedule();renderReports();renderAudit();await renderFiles();await renderMedia();alert('Данные и вложения восстановлены.')}catch(err){console.error(err);alert('Не удалось восстановить копию. Проверьте, что выбран JSON-файл резервной копии ZAMMLER.')}finally{e.target.value=''}};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSalary(){let role=$('#salaryRole').value,days=Math.max(0,Math.min(31,Math.floor(Number($('#salaryDays').value)||0)));let cfg={receiver:{label:'1 485 ₸/час',rate:1485,hours:8},senior:{label:'1 678 ₸/час',rate:1678,hours:8},parttime:{label:'1 940 ₸/час',rate:1940,hours:5},manager:{label:'330 000 ₸/месяц',fixed:330000},cleaner:{label:'85 000 ₸/месяц',fixed:85000}}[role];$('#salaryRate').value=cfg.label;let base=cfg.fixed??cfg.rate*cfg.hours*days,tenure=$('#salaryTenure').value==='yes',bonus=tenure?base*.10:0,accrued=base+bonus,advance=Math.max(0,Number($('#salaryAdvance').value)||0),total=Math.max(0,accrued-advance);$('#salaryTotal').textContent=total.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₸';let baseText=cfg.fixed!==undefined?'Фиксированный месячный оклад: '+base.toLocaleString('ru-RU')+' ₸.':cfg.rate.toLocaleString('ru-RU')+' ₸ × '+cfg.hours+' часов × '+days+' выходов = '+base.toLocaleString('ru-RU')+' ₸.';$('#salaryFormula').textContent=baseText+(tenure?' Стаж более 4 месяцев: +10% ('+bonus.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₸).':' Надбавка за стаж не начисляется.')+' Начислено: '+accrued.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₸. Аванс Prosper Pay: −'+advance.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₸. К выплате: '+total.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₸.'+(advance>accrued?' Внимание: аванс больше начисленной суммы.':'');$('#salaryDays').disabled=cfg.fixed!==undefined;}$('#salaryRole').addEventListener('change',renderSalary);$('#salaryDays').addEventListener('input',renderSalary);$('#salaryTenure').addEventListener('change',renderSalary);$('#salaryAdvance').addEventListener('input',renderSalary);
+refreshHome();renderSchedule();renderProfile();loadHomeBackgroundVideo();
+
+// ZAMMLER cloud authentication + PP20 daily report sync
+(function(){
+ const $id=id=>document.getElementById(id), cfgKey='zammler_supabase_config_v1';
+ let sb=null, currentUser=null;
+ const authRoot=$id('zamAuth'), msg=$id('zamAuthMsg');
+ const say=t=>{msg.textContent=t||''};
+ // Use the actual hosted app address for email confirmation/password reset.
+ function authReturnUrl(){
+  if(location.protocol!=='http:'&&location.protocol!=='https:') throw new Error('Сначала открой кабинет по опубликованной HTTPS-ссылке. Не запускай index.html двойным щелчком из папки.');
+  if(location.hostname==='localhost'||location.hostname==='127.0.0.1') throw new Error('Кабинет открыт на localhost. Для подтверждения почты сначала опубликуй приложение по HTTPS-ссылке и добавь этот адрес в Supabase → Authentication → URL Configuration.');
+  return location.origin+location.pathname;
+ }
+ const getCfg=()=>{try{return JSON.parse(localStorage.getItem(cfgKey)||'null')}catch(e){return null}};
+ function showTab(tab){
+  ['login','signup','reset'].forEach(t=>{
+   $id('zam'+(t==='login'?'Login':t==='signup'?'Signup':'Reset')).classList.toggle('hidden',t!==tab);
+   document.querySelector('#zamAuth [data-tab="'+t+'"]').classList.toggle('active',t===tab);
+  });say('');
+ }
+ document.querySelectorAll('#zamAuth [data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+ function connect(url,key){
+  if(!window.supabase?.createClient)throw new Error('Не удалось загрузить библиотеку Supabase. Проверь интернет и обнови страницу.');
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url))throw new Error('Проверь Project URL: нужен адрес вида https://xxxxx.supabase.co');
+  if(!key.startsWith('sb_publishable_'))throw new Error('Нужен Publishable key, начинающийся с sb_publishable_.');
+  sb=window.supabase.createClient(url.replace(/\/$/,''),key);
+  localStorage.setItem(cfgKey,JSON.stringify({url:url.replace(/\/$/,''),key}));
+  $id('zamSetup').classList.add('hidden');$id('zamAuthForms').classList.remove('hidden');
+  say('Supabase подключён. Теперь войди или зарегистрируй аккаунт.');
+ }
+ $id('zamConnect').onclick=()=>{try{connect($id('zamUrl').value.trim(),$id('zamKey').value.trim())}catch(e){say(e.message)}};
+ async function syncReports(){
+  if(!sb||!currentUser)return;
+  const {data:cloud,error}=await sb.from('daily_reports').select('*').eq('user_id',currentUser.id);
+  if(error)throw error;
+  const local=Array.isArray(state.reports)?state.reports:[];
+  const byDate=new Map((cloud||[]).map(r=>[r.report_date,{date:r.report_date,goods:Number(r.accepted_items)||0,staff:0,receivers:Number(r.receivers)||0,parttimers:Number(r.part_timers)||0,hired:Number(r.hired)||0,note:r.note||'',photos:[]}]));
+  // Preserve existing local reports and merge them into the cloud account.
+  local.forEach(r=>byDate.set(r.date,{...byDate.get(r.date),...r}));
+  state.reports=[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  for(const r of state.reports){
+   const row={user_id:currentUser.id,report_date:r.date,accepted_items:Number(r.goods)||0,receivers:Number(r.receivers)||0,part_timers:Number(r.parttimers)||0,hired:Number(r.hired)||0};
+   const {data:existing,error:findErr}=await sb.from('daily_reports').select('id').eq('user_id',currentUser.id).eq('report_date',r.date).maybeSingle();
+   if(findErr)throw findErr;
+   const result=existing?await sb.from('daily_reports').update(row).eq('id',existing.id):await sb.from('daily_reports').insert(row);
+   if(result.error)throw result.error;
+  }
+  save();renderReports();
+ }
+ async function syncCabinet(){
+  if(!sb||!currentUser)return;
+  const {data:rows,error}=await sb.from('cabinet_data').select('user_id,data,updated_at').eq('user_id',currentUser.id).limit(1);
+  if(error)throw error;
+  const row=(rows||[])[0];
+  if(!row){
+   const payload={staff:Array.isArray(state.staff)?state.staff:[],schedules:state.schedules||{},profile:state.profile||{}};
+   const {error:insertError}=await sb.from('cabinet_data').insert({user_id:currentUser.id,data:payload,updated_at:new Date().toISOString()});
+   if(insertError)throw insertError;
+   return;
+  }
+  let cloud=row.data;
+  if(typeof cloud==='string'){try{cloud=JSON.parse(cloud)}catch(_){cloud={}}}
+  if(!cloud||typeof cloud!=='object'||Array.isArray(cloud))cloud={};
+  let needsUpdate=false;
+  const localStaff=Array.isArray(state.staff)?state.staff:[];
+  const localSchedules=state.schedules&&typeof state.schedules==='object'?state.schedules:{};
+  // If the cloud table is newly created and empty, keep existing device data and upload it.
+  if(Array.isArray(cloud.staff)&&cloud.staff.length){state.staff=cloud.staff;}
+  else {cloud.staff=localStaff;state.staff=localStaff;needsUpdate=true;}
+  if(cloud.schedules&&typeof cloud.schedules==='object'&&Object.keys(cloud.schedules).length){state.schedules=cloud.schedules;}
+  else {cloud.schedules=localSchedules;state.schedules=localSchedules;needsUpdate=true;}
+  if(cloud.profile&&typeof cloud.profile==='object'&&Object.keys(cloud.profile).length){state.profile=cloud.profile;}else{cloud.profile=state.profile||{};needsUpdate=true;}
+  localStorage.setItem(KEY,JSON.stringify(state));refreshHome();updateProfileHeader();
+  if(needsUpdate){const {error:updateError}=await sb.from('cabinet_data').update({data:cloud,updated_at:new Date().toISOString()}).eq('user_id',currentUser.id);if(updateError)throw updateError;}
+ }
+ async function persistCabinet(){
+  if(!sb||!currentUser||window.zammlerApplyingCloud)return;
+  const payload={staff:Array.isArray(state.staff)?state.staff:[],schedules:state.schedules||{},profile:state.profile||{}};
+  const {data:rows,error}=await sb.from('cabinet_data').select('user_id').eq('user_id',currentUser.id).limit(1);
+  if(error)throw error;
+  const row=(rows||[])[0];
+  const result=row
+   ?await sb.from('cabinet_data').update({data:payload,updated_at:new Date().toISOString()}).eq('user_id',currentUser.id)
+   :await sb.from('cabinet_data').insert({user_id:currentUser.id,data:payload,updated_at:new Date().toISOString()});
+  if(result.error)throw result.error;
+ }
+ let cabinetSyncTimer=null;
+ window.zammlerCabinetSync=()=>{
+  if(!sb||!currentUser||window.zammlerApplyingCloud)return;
+  clearTimeout(cabinetSyncTimer);
+  cabinetSyncTimer=setTimeout(()=>persistCabinet().catch(e=>{console.error('ZAMMLER cabinet sync:',e);say('Не удалось сохранить график в облаке: '+(e.message||e));}),700);
+ };
+ async function afterAuth(user){
+  currentUser=user;state.profile=state.profile||{};state.profile.email=user.email||state.profile.email||'';if(!state.profile.firstName&&!state.profile.lastName){const nm=user.user_metadata?.full_name||user.user_metadata?.name||'';const parts=nm.trim().split(/\s+/);if(parts.length){state.profile.lastName=parts[0]||'';state.profile.firstName=parts.slice(1).join(' ')||'';}}window.zammlerUpdateAuthProfile=async fullName=>{if(sb&&currentUser){const {error}=await sb.auth.updateUser({data:{full_name:fullName}});if(error)throw error;}};authRoot.classList.add('hidden');window.zammlerApplyingCloud=true;
+  try{await syncReports();await syncCabinet();}
+  catch(e){authRoot.classList.remove('hidden');say('Вход выполнен, но синхронизация не прошла: '+(e.message||e));}
+  finally{window.zammlerApplyingCloud=false;}
+  if(currentUser)log('Выполнена синхронизация с облаком Supabase');
+ }
+ const cfg=getCfg();
+ if(cfg){$id('zamUrl').value=cfg.url;$id('zamKey').value=cfg.key;try{connect(cfg.url,cfg.key)}catch(e){say(e.message)}}
+ $id('zamSignIn').onclick=async()=>{
+  try{const {data,error}=await sb.auth.signInWithPassword({email:$id('zamEmail').value.trim(),password:$id('zamPassword').value});if(error)throw error;await afterAuth(data.user)}
+  catch(e){say(e.message||'Не удалось войти. Проверь почту и пароль.')}
+ };
+ $id('zamSignUp').onclick=async()=>{
+  try{const email=$id('zamRegEmail').value.trim(),password=$id('zamRegPassword').value;if(password.length<8)throw new Error('Пароль должен содержать минимум 8 символов.');
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$id('zamName').value.trim()},emailRedirectTo:authReturnUrl()}});if(error)throw error;
+   if(data.session)await afterAuth(data.user);else say('Регистрация создана. Проверь почту и подтверди адрес, затем войди.');
+  }catch(e){say(e.message||'Ошибка регистрации.')}
+ };
+ $id('zamResetBtn').onclick=async()=>{
+  try{const {error}=await sb.auth.resetPasswordForEmail($id('zamResetEmail').value.trim(),{redirectTo:authReturnUrl()});if(error)throw error;say('Если адрес зарегистрирован, на него отправлена ссылка для восстановления пароля.')}
+  catch(e){say(e.message||'Не удалось отправить письмо.')}
+ };
+ // expose a guarded sync hook for the existing report save/delete handlers
+ window.zammlerCloudSync=async()=>{if(sb&&currentUser){try{await syncReports();return true}catch(e){alert('Не удалось синхронизировать отчёты: '+e.message);return false}}return false};
+ window.zammlerCloudDelete=async(date)=>{if(sb&&currentUser){const {error}=await sb.from('daily_reports').delete().eq('user_id',currentUser.id).eq('report_date',date);if(error)alert('Не удалось удалить облачный отчёт: '+error.message)}};
+ if(sb){sb.auth.getSession().then(({data})=>{if(data.session)afterAuth(data.session.user)});}
+})();
+
+</script></body></html>
