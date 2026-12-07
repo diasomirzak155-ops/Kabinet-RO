@@ -1,0 +1,2 @@
+
+(()=>{const host=document.getElementById('zplSantaLift');const button=document.getElementById('zplSantaToggle');if(!host||!button)return;const key='zplSantaHidden2027';let hidden=false;try{hidden=localStorage.getItem(key)==='1'}catch(e){}const apply=()=>{host.classList.toggle('zpl-santa-hidden',hidden);button.textContent=hidden?'🎅 Показать':'🎅 Скрыть';button.setAttribute('aria-pressed',String(hidden));};apply();button.addEventListener('click',()=>{hidden=!hidden;try{localStorage.setItem(key,hidden?'1':'0')}catch(e){}apply();});})();
